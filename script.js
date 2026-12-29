@@ -34,7 +34,6 @@ const PROJECTS = [
     contribution:
       "Scope covers website development, trading workflows, Telegram bot planning and development, rate displays, transaction tracking and customer support flows.",
     liveUrl: "https://orbitaldex.com",
-    unavailable: true,
     sourceUrl: "",
     image: "Assets/projects/orbital.jpg",
   },
@@ -449,11 +448,11 @@ syncSwipeRows();
   const onPricing = !!document.getElementById("contact");
   const mcta = document.createElement("a");
   mcta.className = "mcta";
-  mcta.href = onPricing ? "#contact" : "pricing.html#contact";
+  mcta.href = onPricing ? "#contact" : document.querySelector(".nav__cta").getAttribute("href");
   mcta.innerHTML = `<span>Start a project</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>`;
   // In a labelled landmark so screen-reader users can find it
   const bar = document.createElement("nav");
-  bar.setAttribute("aria-label", "Quick contact");
+  bar.setAttribute("aria-label", "Quick links");
   bar.appendChild(mcta);
   document.body.appendChild(bar);
 
@@ -470,6 +469,32 @@ syncSwipeRows();
     });
     document.querySelectorAll("#contact, .footer").forEach((el) => io.observe(el));
   }
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
+// ---------------------------------------------------------
+// "Back to top" button, on every page. Appears after scrolling down;
+// hides at the page end, where the AA badge does the same job.
+// ---------------------------------------------------------
+{
+  const toTop = document.createElement("button");
+  toTop.type = "button";
+  toTop.className = "to-top";
+  toTop.setAttribute("aria-label", "Back to top");
+  toTop.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>`;
+  document.querySelector('nav[aria-label="Quick links"]').appendChild(toTop);
+
+  let atEnd = false;
+  const update = () => toTop.classList.toggle("is-shown", window.scrollY > 400 && !atEnd);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => { atEnd = entry.isIntersecting; update(); })
+      .observe(document.querySelector(".footer__base"));
+  }
+  toTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    document.querySelector(".logo").focus({ preventScroll: true }); // keyboard users continue from the top
+  });
   window.addEventListener("scroll", update, { passive: true });
   update();
 }

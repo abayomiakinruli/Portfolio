@@ -63,7 +63,7 @@ function saveLanguage(code) {
   try { localStorage.setItem("lang", code); } catch (e) { /* storage unavailable */ }
 }
 
-const sitePage = () => SITE_PATH + location.pathname.split("/").pop();
+const sitePage = () => SITE_PATH + location.pathname.match(/(faq\/)?[^/]*$/)[0]; // keeps the faq folder
 const translatedUrl = (code) =>
   `https://${TRANSLATE_HOST}${sitePage()}?_x_tr_sl=en&_x_tr_tl=${code}&_x_tr_hl=${code}${location.hash}`;
 // A translated page is on another domain and cannot save the choice itself,

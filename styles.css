@@ -403,6 +403,7 @@ main::before {
 .svc summary .icon { width: 22px; height: 22px; color: var(--heading); transition: transform 0.25s; }
 .svc[open] summary .icon { transform: rotate(45deg); }
 .svc > p { font-size: 1rem; color: var(--muted); margin: 0 0 12px; }
+.svc > p a, .page-intro .lead a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
 .svc .dash { margin-bottom: 14px; }
 .svc .dash li { font-size: 0.95rem; }
 .note { font-size: 0.82rem !important; padding: 10px 12px; border-radius: 10px; background: var(--soft); margin-bottom: 20px !important; }
@@ -900,6 +901,23 @@ main::before {
 @media (max-width: 680px) {
   .lang-ask { inset-inline: 16px; bottom: 16px; width: auto; }
   body:has(.mcta.is-shown) .lang-ask { bottom: calc(86px + env(safe-area-inset-bottom)); }
+}
+
+/* Back to top */
+.to-top {
+  position: fixed; z-index: 40; inset-inline-end: 24px; bottom: 24px; width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer; color: var(--heading);
+  background: var(--surface); border: 1px solid var(--border); box-shadow: 0 10px 28px rgba(16, 40, 80, 0.18);
+  opacity: 0; visibility: hidden; transform: translateY(12px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s, bottom 0.25s, color 0.2s, border-color 0.2s;
+}
+.to-top.is-shown { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { color: var(--accent-ink); border-color: var(--accent); }
+.to-top .icon { width: 20px; height: 20px; }
+@media (max-width: 680px) {
+  .to-top { inset-inline-end: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .mcta.is-shown + .to-top { bottom: calc(86px + env(safe-area-inset-bottom)); }
+  body:has(.lang-ask) .to-top { display: none; } /* the card uses that space */
 }
 
 /* =========================================================
