@@ -910,7 +910,9 @@ main::before {
 [dir="rtl"] :is(.hero__stage, .tile__art, .carousel__track, .pcard__bar) { direction: ltr; } /* artwork and scroll maths */
 [dir="rtl"] :is(.tile__note, .pcard__body, .bubble, .cart, .reply) { direction: rtl; }
 [dir="rtl"] :is(a[href^="mailto:"], a[href^="tel:"]) { direction: ltr; unicode-bidi: isolate; }
-[dir="rtl"] use[href="#i-arrow"] { transform: scaleX(-1); transform-origin: 12px 12px; }
+/* Matches the end of the address because Google rewrites "#i-arrow" to a full URL.
+   Not the carousel: it still slides left to right, so its arrows already match. */
+[dir="rtl"] :not(.carousel__arrow) > .icon > use[href$="#i-arrow"] { transform: scaleX(-1); transform-origin: 50% 50%; }
 [dir="rtl"] :is(.btn, .link-arrow):hover .icon { transform: translateX(-3px); }
 [dir="rtl"] .cta-card { background: linear-gradient(-100deg, #083078 0%, #1a5fd8 48%, #7fb0ff 100%); }
 @media (min-width: 681px) {
