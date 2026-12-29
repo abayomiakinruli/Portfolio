@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abayomiakinruli.github.io/sitemap.xml
+Sitemap: https://abayomiakinruli.github.io/Portfolio/sitemap.xml

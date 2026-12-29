@@ -6,13 +6,13 @@ Portfolio and digital-solutions website for **Abayomi Akinruli**. It's plain HTM
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Homepage: hero, services, process and navigation |
+| `index.html` | Homepage: hero with globe, service cards, service details and process |
 | `about.html` | About page: introduction, capabilities and interests |
 | `pricing.html` | Pricing: bundles, website packages, care plans and additional services |
 | `projects.html` | Project portfolio carousel and project details |
 | `styles.css` | All styling, including the light/dark theme tokens at the top |
 | `script.js` | **All JavaScript**: project data, navigation, theme switch, gallery, scroll reveal and inquiry form |
-| `Assets/` | Favicon, world map, Open Graph image |
+| `Assets/` | Favicon, hero globe, photos, Open Graph image |
 | `robots.txt`, `sitemap.xml` | Search-engine discovery and crawler instructions |
 
 ## Run locally
@@ -45,16 +45,22 @@ Add an entry to the `PROJECTS` array in `script.js`:
   status: "Professional work",       // label on the card
   sector: "Education",
   description: "What it is.",
-  contribution: "What you did.",
+  contribution: "What you did yourself.",
+  teamwork: "What you did with others.", // leave out for solo projects
+  // unavailable: true,              // shows "Website temporarily unavailable" instead of the button
   liveUrl: "https://…",              // leave "" to hide the button
   sourceUrl: "https://github.com/…", // leave "" to hide the button
-  image: "Assets/projects/my-project.jpg", // 16:9 cover; "" shows a plain green cover
+  image: "Assets/projects/my-project.jpg", // 16:9 cover; "" shows a plain branded cover
 },
 ```
 
 Put cover images in `Assets/projects/`; project data should use `Assets/projects/...`. A 960×540 JPG works well.
 
 Only add links that really exist. Empty links are hidden automatically.
+
+## Languages
+
+The globe button in the top bar lists the languages in `LANGUAGES` in `script.js`. Choosing one opens the current page of the live site in Google Translate, so changes appear there only after they are published. If the site address changes, update `SITE_HOST` and `SITE_PATH` too.
 
 ## Contact form
 

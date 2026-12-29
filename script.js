@@ -4,6 +4,10 @@
 // category:  "professional" | "brand"
 // status:    short label shown under the project number
 // sector:    what kind of project it is
+// contribution: what I did myself
+// teamwork:  what was done together with others (leave out for solo projects)
+// unavailable: true shows "Website temporarily unavailable" instead of the Visit
+//            button; delete the line when the site is back
 // liveUrl / sourceUrl: leave "" when there is no real link — the link is hidden.
 // image:     cover picture (16:9 works best). Leave "" for a plain branded cover.
 // ---------------------------------------------------------
@@ -15,7 +19,8 @@ const PROJECTS = [
     sector: "Education & research",
     description: "A student-focused education and research platform.",
     contribution:
-      "Front-end development, reusable components, responsive UI improvements, navigation, metadata and collaborative GitHub pull requests.",
+      "Front-end development, reusable components, responsive UI improvements, navigation and metadata.",
+    teamwork: "Collaborative GitHub pull requests.",
     liveUrl: "https://academiahubafrica.org",
     sourceUrl: "",
     image: "Assets/projects/academiahub.jpg",
@@ -29,6 +34,7 @@ const PROJECTS = [
     contribution:
       "Scope covers website development, trading workflows, Telegram bot planning and development, rate displays, transaction tracking and customer support flows.",
     liveUrl: "https://orbitaldex.com",
+    unavailable: true,
     sourceUrl: "",
     image: "Assets/projects/orbital.jpg",
   },
@@ -40,38 +46,6 @@ const PROJECTS = [
 const CONTACT_EMAIL = "abayomiakinruli@gmail.com";
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// ---------------------------------------------------------
-// Hero world map: size and shift the background so Lagos
-// sits exactly under the pin next to "Lagos, Nigeria"
-// ---------------------------------------------------------
-// Lagos is 6.52°N, 3.38°E; in world-map-fine.svg (360×140) x = lon + 180, y = 80 - lat
-const LAGOS = { x: 183.38 / 360, y: 73.48 / 140 };
-
-function placeMap() {
-  const hero = document.querySelector(".hero");
-  const img = document.querySelector(".hero__map-img");
-  const pin = document.querySelector(".hero__pin");
-  if (!hero || !img || !pin) return;
-
-  const hr = hero.getBoundingClientRect();
-  const pr = pin.getBoundingClientRect();
-  const px = pr.left + pr.width / 2 - hr.left;
-  const py = pr.top + pr.height / 2 - hr.top;
-
-  // Wide enough that the map still reaches both edges of the hero
-  const w = Math.max(hr.width * 1.35, (hr.width - px) / (1 - LAGOS.x), px / LAGOS.x, 900);
-  img.style.width = `${w}px`;
-  img.style.left = `${px - LAGOS.x * w}px`;
-  img.style.top = `${py - LAGOS.y * (w * 140 / 360)}px`;
-  // Centre the map's fade-out spotlight on the pin
-  img.parentElement.style.setProperty("--pin-x", `${px}px`);
-  img.parentElement.style.setProperty("--pin-y", `${py}px`);
-}
-
-placeMap();
-window.addEventListener("resize", placeMap);
-document.fonts?.ready.then(placeMap);
 
 // ---------------------------------------------------------
 // Sticky nav shadow
@@ -106,12 +80,11 @@ document.addEventListener("click", (e) => {
 });
 
 // ---------------------------------------------------------
-// Light / dark theme
+// Light / dark theme: light by default, the visitor's choice is remembered
 // ---------------------------------------------------------
 const themeBtn = document.querySelector(".theme-toggle");
-const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
-const currentTheme = () => document.documentElement.dataset.theme || (systemDark.matches ? "dark" : "light");
+const currentTheme = () => document.documentElement.dataset.theme || "light";
 
 function syncThemeButton() {
   const next = currentTheme() === "dark" ? "light" : "dark";
@@ -124,8 +97,66 @@ themeBtn.addEventListener("click", () => {
   try { localStorage.setItem("theme", next); } catch (e) { /* storage unavailable */ }
   syncThemeButton();
 });
-systemDark.addEventListener("change", syncThemeButton);
 syncThemeButton();
+
+// ---------------------------------------------------------
+// Language menu. Each choice opens the current page of the LIVE site
+// in Google Translate, so newly edited pages must be published first.
+// Add or remove languages here (Google Translate language codes).
+// ---------------------------------------------------------
+const SITE_HOST = "abayomiakinruli.github.io";
+const SITE_PATH = "/Portfolio/";
+const LANGUAGES = [
+  ["en", "English"],
+  ["fr", "Français"],
+  ["es", "Español"],
+  ["pt", "Português"],
+  ["de", "Deutsch"],
+  ["yo", "Yorùbá"],
+  ["ha", "Hausa"],
+  ["ig", "Igbo"],
+];
+
+const langBox = document.querySelector(".lang");
+const langBtn = langBox.querySelector(".lang__btn");
+const langMenu = langBox.querySelector(".lang__menu");
+const onTranslate = location.hostname.endsWith(".translate.goog");
+const currentLang = (onTranslate && new URLSearchParams(location.search).get("_x_tr_tl")) || "en";
+
+function languageUrl(code) {
+  const page = SITE_PATH + location.pathname.split("/").pop();
+  return code === "en"
+    ? `https://${SITE_HOST}${page}`
+    : `https://${SITE_HOST.replace(/\./g, "-")}.translate.goog${page}?_x_tr_sl=en&_x_tr_tl=${code}&_x_tr_hl=${code}`;
+}
+
+langMenu.innerHTML = `<ul>${LANGUAGES.map(([code, name]) =>
+  `<li><a href="${languageUrl(code)}" lang="${code}"${code === currentLang ? ' aria-current="true"' : ""}>${name}</a></li>`).join("")}</ul>
+  <p>Translated by Google</p>`;
+
+function setLangMenu(open) {
+  langMenu.hidden = !open;
+  langBtn.setAttribute("aria-expanded", String(open));
+  if (open) setMenu(false);
+}
+
+langBtn.addEventListener("click", () => setLangMenu(langMenu.hidden));
+langMenu.addEventListener("click", (e) => {
+  const link = e.target.closest("a");
+  if (!link) return;
+  e.preventDefault(); // Google rewrites links inside translated pages, so navigate directly
+  setLangMenu(false);
+  const code = link.lang;
+  if (code !== currentLang) window.location.assign(languageUrl(code));
+});
+document.addEventListener("click", (e) => { if (!langBox.contains(e.target)) setLangMenu(false); });
+langBox.addEventListener("focusout", (e) => { if (e.relatedTarget && !langBox.contains(e.relatedTarget)) setLangMenu(false); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !langMenu.hidden) {
+    setLangMenu(false);
+    langBtn.focus();
+  }
+});
 
 // ---------------------------------------------------------
 // Projects
@@ -138,13 +169,15 @@ const pad = (n) => String(n).padStart(2, "0");
 // One carousel card per project: cover image, label, title, summary, button
 function projectCard(p, i) {
   const cover = p.image
-    ? `<img src="${escapeHtml(p.image)}" alt="" loading="lazy">`
+    ? `<img src="${escapeHtml(p.image)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`
     : `<span class="pcard__blank"><span>${escapeHtml(p.title.split(" — ")[0])}</span></span>`;
   const external = /^https?:/.test(p.liveUrl);
   const host = external ? new URL(p.liveUrl).hostname.replace(/^www\./, "") : "";
   // Address shown in the browser frame
-  const address = external ? host : p.liveUrl ? `abayomiakinruli.github.io/${p.liveUrl}` : "";
-  const link = p.liveUrl
+  const address = external ? host : p.liveUrl ? `abayomiakinruli.github.io/Portfolio/${p.liveUrl}` : "";
+  const link = p.unavailable
+    ? `<span class="pcard__soon">Website temporarily unavailable</span>`
+    : p.liveUrl
     ? external
       ? `<a class="btn btn--outline btn--sm" href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener">Visit ${escapeHtml(host)}</a>`
       : `<a class="btn btn--outline btn--sm" href="${escapeHtml(p.liveUrl)}">Open project</a>`
@@ -162,8 +195,12 @@ function projectCard(p, i) {
       </div>
       <div class="pcard__body">
         <span class="pcard__label">${escapeHtml(p.status)}</span>
-        <h3>${escapeHtml(p.title)}</h3>
+        <h2>${escapeHtml(p.title)}</h2>
         <p>${escapeHtml(p.description)}</p>
+        <dl class="pcard__work">
+          <div><dt>${p.teamwork ? "My contribution" : "My work"}</dt><dd>${escapeHtml(p.contribution)}</dd></div>
+          ${p.teamwork ? `<div><dt>Team collaboration</dt><dd>${escapeHtml(p.teamwork)}</dd></div>` : ""}
+        </dl>
         ${link}
       </div>
     </li>`;
@@ -373,6 +410,20 @@ form.addEventListener("submit", (e) => {
 }
 
 // ---------------------------------------------------------
+// Phone swipe rows: let keyboard users focus and scroll them,
+// but only while they actually scroll.
+// ---------------------------------------------------------
+const swipeRows = document.querySelectorAll(".grid2, .caps");
+function syncSwipeRows() {
+  swipeRows.forEach((row) => {
+    if (row.scrollWidth > row.clientWidth + 1) row.tabIndex = 0;
+    else row.removeAttribute("tabindex");
+  });
+}
+window.addEventListener("resize", syncSwipeRows);
+syncSwipeRows();
+
+// ---------------------------------------------------------
 // Phone-only sticky "Start a project" button.
 // Appears after the first screen; hides near the contact form and footer.
 // ---------------------------------------------------------
@@ -382,7 +433,11 @@ form.addEventListener("submit", (e) => {
   mcta.className = "mcta";
   mcta.href = onPricing ? "#contact" : "pricing.html#contact";
   mcta.innerHTML = `<span>Start a project</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>`;
-  document.body.appendChild(mcta);
+  // In a labelled landmark so screen-reader users can find it
+  const bar = document.createElement("nav");
+  bar.setAttribute("aria-label", "Quick contact");
+  bar.appendChild(mcta);
+  document.body.appendChild(bar);
 
   const blockers = new Set();
   const update = () => {
