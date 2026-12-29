@@ -12,6 +12,7 @@ Portfolio and digital-solutions website for **Abayomi Akinruli**. It's plain HTM
 | `projects.html` | Project portfolio carousel and project details |
 | `styles.css` | All styling, including the light/dark theme tokens at the top |
 | `script.js` | **All JavaScript**: project data, navigation, theme switch, gallery, scroll reveal and inquiry form |
+| `lang.js` | Language list, browser language detection and translation links |
 | `Assets/` | Favicon, hero globe, photos, Open Graph image |
 | `robots.txt`, `sitemap.xml` | Search-engine discovery and crawler instructions |
 
@@ -60,7 +61,9 @@ Only add links that really exist. Empty links are hidden automatically.
 
 ## Languages
 
-The globe button in the top bar lists the languages in `LANGUAGES` in `script.js`. Choosing one opens the current page of the live site in Google Translate, so changes appear there only after they are published. If the site address changes, update `SITE_HOST` and `SITE_PATH` too.
+The site always opens in English. If the browser's preferred language is one of the 16 in `lang.js`, a small card offers a translation; nothing is translated until the visitor agrees or uses the globe button. Their choice is remembered.
+
+Translations open in Google Translate, which reads the live site, so changes appear there only after they are published. Edit `LANGUAGES` in `lang.js` to change the list. If the site address changes, update `SITE_HOST` and `SITE_PATH` too.
 
 ## Contact form
 

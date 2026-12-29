@@ -100,39 +100,22 @@ themeBtn.addEventListener("click", () => {
 syncThemeButton();
 
 // ---------------------------------------------------------
-// Language menu. Each choice opens the current page of the LIVE site
-// in Google Translate, so newly edited pages must be published first.
-// Add or remove languages here (Google Translate language codes).
+// Language menu and translation offer (languages live in lang.js)
 // ---------------------------------------------------------
-const SITE_HOST = "abayomiakinruli.github.io";
-const SITE_PATH = "/Portfolio/";
-const LANGUAGES = [
-  ["en", "English"],
-  ["fr", "Français"],
-  ["es", "Español"],
-  ["pt", "Português"],
-  ["de", "Deutsch"],
-  ["yo", "Yorùbá"],
-  ["ha", "Hausa"],
-  ["ig", "Igbo"],
-];
-
 const langBox = document.querySelector(".lang");
 const langBtn = langBox.querySelector(".lang__btn");
 const langMenu = langBox.querySelector(".lang__menu");
-const onTranslate = location.hostname.endsWith(".translate.goog");
-const currentLang = (onTranslate && new URLSearchParams(location.search).get("_x_tr_tl")) || "en";
 
-function languageUrl(code) {
-  const page = SITE_PATH + location.pathname.split("/").pop();
-  return code === "en"
-    ? `https://${SITE_HOST}${page}`
-    : `https://${SITE_HOST.replace(/\./g, "-")}.translate.goog${page}?_x_tr_sl=en&_x_tr_tl=${code}&_x_tr_hl=${code}`;
-}
-
-langMenu.innerHTML = `<ul>${LANGUAGES.map(([code, name]) =>
+langMenu.innerHTML = `<ul>${LANGUAGES.map(({ code, name }) =>
   `<li><a href="${languageUrl(code)}" lang="${code}"${code === currentLang ? ' aria-current="true"' : ""}>${name}</a></li>`).join("")}</ul>
-  <p>Translated by Google</p>`;
+  <p lang="en" dir="ltr">Opens in Google Translate. Your choice is remembered.</p>`;
+
+// Every translation starts here, from a click
+function chooseLanguage(code) {
+  if (!onTranslate) saveLanguage(code);
+  document.querySelector(".lang-ask")?.remove();
+  if (code !== currentLang) window.location.assign(languageUrl(code));
+}
 
 function setLangMenu(open) {
   langMenu.hidden = !open;
@@ -146,8 +129,7 @@ langMenu.addEventListener("click", (e) => {
   if (!link) return;
   e.preventDefault(); // Google rewrites links inside translated pages, so navigate directly
   setLangMenu(false);
-  const code = link.lang;
-  if (code !== currentLang) window.location.assign(languageUrl(code));
+  chooseLanguage(link.lang);
 });
 document.addEventListener("click", (e) => { if (!langBox.contains(e.target)) setLangMenu(false); });
 langBox.addEventListener("focusout", (e) => { if (e.relatedTarget && !langBox.contains(e.relatedTarget)) setLangMenu(false); });
@@ -157,6 +139,26 @@ document.addEventListener("keydown", (e) => {
     langBtn.focus();
   }
 });
+
+// Offer a translation when the browser prefers another supported language
+// and the visitor has not chosen one yet
+const offer = !onTranslate && !savedLanguage() && findLanguage(browserLanguage());
+if (offer && offer.ask) {
+  const ask = document.createElement("section");
+  ask.className = "lang-ask";
+  ask.setAttribute("aria-label", "Language suggestion");
+  ask.innerHTML = `
+    <p lang="${offer.code}"${offer.rtl ? ' dir="rtl"' : ""}>${offer.ask}</p>
+    <div>
+      <button type="button" class="btn btn--primary btn--sm" lang="${offer.code}">${offer.yes}</button>
+      <button type="button" class="btn btn--outline btn--sm">Keep English</button>
+    </div>
+    <small>Opens in Google Translate. Your choice is remembered.</small>`;
+  const [yes, no] = ask.querySelectorAll("button");
+  yes.addEventListener("click", () => chooseLanguage(offer.code));
+  no.addEventListener("click", () => chooseLanguage("en"));
+  nav.after(ask);
+}
 
 // ---------------------------------------------------------
 // Projects
@@ -242,6 +244,8 @@ if (currencyBtns.length) {
 // Floating tabs (services, pricing)
 // Click, or use arrow keys / Home / End, to switch panels.
 // ---------------------------------------------------------
+const isRtl = () => document.documentElement.dir === "rtl";
+
 document.querySelectorAll("[data-tabs]").forEach((group) => {
   const tabs = [...group.querySelectorAll('[role="tab"]')];
 
@@ -257,7 +261,9 @@ document.querySelectorAll("[data-tabs]").forEach((group) => {
     if (focus) tab.focus();
     // On phones the tab bar scrolls sideways: keep the selected tab in view
     if (list.scrollWidth > list.clientWidth) {
-      list.scrollTo({ left: tab.offsetLeft - 8, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      const t = tab.getBoundingClientRect(), l = list.getBoundingClientRect();
+      const left = isRtl() ? t.right - l.right + 8 : t.left - l.left - 8;
+      list.scrollBy({ left, behavior: prefersReducedMotion ? "auto" : "smooth" });
     }
   }
   group.selectTab = select;
@@ -265,13 +271,25 @@ document.querySelectorAll("[data-tabs]").forEach((group) => {
   tabs.forEach((tab, i) => {
     tab.addEventListener("click", () => select(tab));
     tab.addEventListener("keydown", (e) => {
-      const keys = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 };
+      const ahead = isRtl() ? -1 : 1;
+      const keys = { ArrowRight: i + ahead, ArrowDown: i + 1, ArrowLeft: i - ahead, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 };
       if (!(e.key in keys)) return;
       e.preventDefault();
       select(tabs[(keys[e.key] + tabs.length) % tabs.length], true);
     });
   });
 });
+
+// Links such as pricing.html#panel-pr-care open that tab
+function openLinkedTab() {
+  const panel = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (!panel || panel.getAttribute("role") !== "tabpanel") return;
+  const group = panel.closest("[data-tabs]");
+  group.selectTab(document.getElementById(panel.getAttribute("aria-labelledby")));
+  group.scrollIntoView();
+}
+window.addEventListener("hashchange", openLinkedTab);
+openLinkedTab();
 
 // ---------------------------------------------------------
 // Projects carousel: arrows, dots, swipe (native scroll-snap)

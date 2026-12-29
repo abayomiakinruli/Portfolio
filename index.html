@@ -28,6 +28,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 
+  <!-- Language list and the visitor's saved choice -->
+  <script src="lang.js"></script>
+
   <!-- Mark JS as available and apply the saved theme before first paint -->
   <script>
     document.documentElement.classList.add("js");
@@ -155,7 +158,7 @@
         </div>
         <!-- Decorative pictures, hidden from screen readers. The website card shows two real projects; the rest are labelled "Example" -->
         <div class="bento">
-          <article class="tile tile--wide reveal">
+          <article class="tile tile--wide reveal" id="websites">
             <h3>Business websites</h3>
             <p>Fast, responsive sites with clear navigation</p>
             <div class="tile__art art-sites" aria-hidden="true">
@@ -164,7 +167,7 @@
             </div>
           </article>
 
-          <article class="tile reveal">
+          <article class="tile reveal" id="bots">
             <h3>Telegram bots</h3>
             <p>Support, alerts and custom workflows</p>
             <div class="tile__art art-chat" aria-hidden="true">
@@ -175,7 +178,7 @@
             </div>
           </article>
 
-          <article class="tile reveal">
+          <article class="tile reveal" id="stores">
             <h3>Online stores</h3>
             <p>Catalogue, cart and checkout</p>
             <div class="tile__art" aria-hidden="true">
@@ -189,7 +192,7 @@
             </div>
           </article>
 
-          <article class="tile tile--wide reveal">
+          <article class="tile tile--wide reveal" id="automation">
             <h3>API integration and automation</h3>
             <p>Connect your tools and hand the repetitive work to code</p>
             <div class="tile__art art-code" aria-hidden="true">
@@ -204,7 +207,7 @@
             </div>
           </article>
 
-          <article class="tile tile--full reveal">
+          <article class="tile tile--full reveal" id="design">
             <div>
               <h3>Design and ongoing support</h3>
               <p>Branded graphics for your marketing, plus fixes and updates for what&#39;s already live</p>
@@ -372,29 +375,62 @@
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer footer--cta">
-    <div class="container footer__grid">
-      <div class="footer__brand">
-        <a href="#top" class="logo logo--light"><span class="logo__mark" aria-hidden="true">AA</span><span class="logo__text">Abayomi Akinruli</span></a>
-        <a href="pricing.html#contact" class="btn btn--pill">Start a project</a>
-      </div>
-      <nav aria-label="Footer">
-        <h2 class="footer__title">Navigate</h2>
-        <ul><li><a href="#services">Services</a></li><li><a href="projects.html">Projects</a></li><li><a href="#process">Process</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About</a></li><li><a href="pricing.html#contact">Contact</a></li></ul>
+    <div class="footer__dark">
+      <nav class="container footer__grid" aria-label="Footer">
+        <div>
+          <h2 class="footer__title">Services</h2>
+          <ul>
+            <li><a href="#websites">Business websites</a></li>
+            <li><a href="#stores">Online stores</a></li>
+            <li><a href="#bots">Telegram bots</a></li>
+            <li><a href="#automation">API and automation</a></li>
+            <li><a href="#design">Design and support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer__title">Pricing</h2>
+          <ul>
+            <li><a href="pricing.html#panel-pr-bundles">Bundles</a></li>
+            <li><a href="pricing.html#panel-pr-web">Website packages</a></li>
+            <li><a href="pricing.html#panel-pr-care">Care plans</a></li>
+            <li><a href="pricing.html#panel-pr-extra">Additional services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer__title">Explore</h2>
+          <ul>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="pricing.html#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__contact">
+          <h2 class="footer__title">Get in touch</h2>
+          <ul>
+            <li><a href="mailto:abayomiakinruli@gmail.com">abayomiakinruli@<wbr>gmail.com</a></li>
+            <li><a href="tel:+2348153978826">+234 815 397 8826</a></li>
+            <li><a href="https://wa.me/2348153978826" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
       </nav>
-      <div>
-        <h2 class="footer__title">Contact</h2>
-        <ul class="footer__contact">
-          <li><svg class="icon"><use href="#i-mail"/></svg><a href="mailto:abayomiakinruli@gmail.com">abayomiakinruli@gmail.com</a></li>
-          <li><svg class="icon"><use href="#i-phone"/></svg><a href="tel:+2348153978826">+234 815 397 8826</a></li>
-          <li><svg class="icon"><use href="#i-github"/></svg><a href="https://github.com/abayomiakinruli" target="_blank" rel="noopener">GitHub</a></li>
-          <li><svg class="icon"><use href="#i-linkedin"/></svg><a href="https://www.linkedin.com/in/abayomi-akinruli-98a190213" target="_blank" rel="noopener">LinkedIn</a></li>
-        </ul>
+      <div class="container footer__row">
+        <p>Available for remote projects worldwide</p>
+        <a href="pricing.html#contact">Start a project<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
+      <!-- The light strip below curves up around the monogram -->
+      <svg class="footer__curve" viewBox="0 0 224 58" aria-hidden="true"><path d="M0 58C52 58 56 0 112 0s60 58 112 58Z"/></svg>
     </div>
-    <div class="container footer__legal">
+    <div class="container footer__base">
+      <a href="#top" class="footer__badge" aria-label="Back to top">AA</a>
       <p>© <span id="year">2026</span> Abayomi Akinruli</p>
+      <ul class="footer__social">
+        <li><a href="https://github.com/abayomiakinruli" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/abayomi-akinruli-98a190213" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+        <li><a href="https://wa.me/2348153978826" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></a></li>
+        <li><a href="mailto:abayomiakinruli@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+      </ul>
     </div>
-    <div class="container footer__wordmark" aria-hidden="true"><span>Abayomi</span></div>
   </footer>
 
   <script src="script.js"></script>
