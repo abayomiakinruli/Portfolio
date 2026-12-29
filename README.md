@@ -10,9 +10,11 @@ Portfolio and digital-solutions website for **Abayomi Akinruli**. It's plain HTM
 | `about.html` | About page: introduction, capabilities and interests |
 | `pricing.html` | Pricing: bundles, website packages, care plans and additional services |
 | `projects.html` | Project portfolio carousel and project details |
+| `faq/index.html` | FAQ page. Its answers repeat facts from the home and pricing pages, so update them together. Links in it start with `../` |
 | `styles.css` | All styling, including the light/dark theme tokens at the top |
 | `script.js` | **All JavaScript**: project data, navigation, theme switch, gallery, scroll reveal and inquiry form |
 | `lang.js` | Language list, browser language detection and translation links |
+| `brand/` | MAXXI STUDIO logo files and brand presentation (`brand/index.html`). Not linked from the site and hidden from search engines |
 | `Assets/` | Favicon, hero globe, photos, Open Graph image |
 | `robots.txt`, `sitemap.xml` | Search-engine discovery and crawler instructions |
 
