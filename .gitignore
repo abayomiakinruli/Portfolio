@@ -1,1 +1,9 @@
 .DS_Store
+
+# Secrets and local Supabase files: never commit these
+.env
+.env.*
+!.env.example
+supabase/.temp/
+supabase/.branches/
+node_modules/

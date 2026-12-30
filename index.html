@@ -3,98 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abayomi Akinruli | Web Development, E-commerce &amp; Telegram Bots</title>
-  <meta name="description" content="Abayomi Akinruli builds responsive business websites, e-commerce experiences, Telegram bots, automation workflows, and digital designs. Get in touch to discuss your next project." />
-  <meta name="author" content="Abayomi Akinruli" />
+  <title>LazyBox | Websites, Online Stores &amp; Digital Solutions</title>
+  <meta name="description" content="LazyBox is a community of creative and technical professionals who design, build, improve and maintain websites, online stores and digital products." />
+  <!-- Edit the shared parts in tools/partials/, then run: node tools/sync-pages.mjs -->
+  <!-- shared:head -->
+  <meta name="author" content="LazyBox" />
   <meta name="theme-color" content="#bcd8ff" />
-
-  <!-- SITE URL: these absolute URLs assume GitHub Pages at https://abayomiakinruli.github.io/Portfolio/
-       If you deploy somewhere else, search-and-replace that address here, in robots.txt and in sitemap.xml. -->
   <link rel="canonical" href="https://abayomiakinruli.github.io/Portfolio/" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Abayomi Akinruli" />
-  <meta property="og:title" content="Abayomi Akinruli | Web Development, E-commerce &amp; Telegram Bots" />
-  <meta property="og:description" content="Responsive websites, online stores, Telegram bots, automation and digital design by Abayomi Akinruli." />
+  <meta property="og:site_name" content="LazyBox" />
+  <meta property="og:title" content="LazyBox | Websites, Online Stores &amp; Digital Solutions" />
+  <meta property="og:description" content="LazyBox is a community of creative and technical professionals who design, build, improve and maintain websites, online stores and digital products." />
   <meta property="og:url" content="https://abayomiakinruli.github.io/Portfolio/" />
   <meta property="og:image" content="https://abayomiakinruli.github.io/Portfolio/Assets/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Abayomi Akinruli: digital solutions built around your vision" />
+  <meta property="og:image:alt" content="LazyBox: good ideas deserve great digital execution" />
   <meta name="twitter:card" content="summary_large_image" />
-
+  <meta name="twitter:title" content="LazyBox | Websites, Online Stores &amp; Digital Solutions" />
+  <meta name="twitter:description" content="LazyBox is a community of creative and technical professionals who design, build, improve and maintain websites, online stores and digital products." />
+  <meta name="twitter:image" content="https://abayomiakinruli.github.io/Portfolio/Assets/og-image.jpg" />
   <link rel="icon" href="Assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
+  <link rel="preload" href="Assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
-
-  <!-- Language list and the visitor's saved choice -->
+  <!-- Settings, then the language list and the visitor's saved choice -->
+  <script src="config.js"></script>
   <script src="lang.js"></script>
-
-  <!-- Mark JS as available and apply the saved theme before first paint -->
+  <!-- Mark JavaScript as available and apply the saved theme before first paint -->
   <script>
     document.documentElement.classList.add("js");
     try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
-
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Abayomi Akinruli",
-    "jobTitle": "Software Developer",
-    "image": "https://abayomiakinruli.github.io/Portfolio/Assets/abayomi.jpg",
-    "email": "mailto:abayomiakinruli@gmail.com",
-    "telephone": "+2348153978826",
-    "url": "https://abayomiakinruli.github.io/Portfolio/",
-    "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" },
-    "sameAs": ["https://github.com/abayomiakinruli", "https://www.linkedin.com/in/abayomi-akinruli-98a190213"]
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://abayomiakinruli.github.io/Portfolio/#organization",
+        "name": "LazyBox",
+        "url": "https://abayomiakinruli.github.io/Portfolio/",
+        "logo": "https://abayomiakinruli.github.io/Portfolio/brand/social-icon-1024.png",
+        "description": "A digital community and web-solutions collective that designs, builds, improves and maintains websites, online stores and digital products."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://abayomiakinruli.github.io/Portfolio/#website",
+        "name": "LazyBox",
+        "url": "https://abayomiakinruli.github.io/Portfolio/",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://abayomiakinruli.github.io/Portfolio/#organization"
+        }
+      }
+    ]
   }
   </script>
+  <!-- /shared:head -->
 </head>
 <body class="home">
-  <!-- Icon sprite (24×24, stroke) -->
+  <!-- shared:header -->
+  <!-- Icons (24×24, stroke) and the LazyBox mark -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
       <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 9h8M8 13h5"/></symbol>
-      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
-      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
-      <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
       <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
-      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
-      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
-      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
-      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
       <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18a13.5 13.5 0 0 1 0-18Z"/></symbol>
       <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
       <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="lb-mark" viewBox="0 6 64 55"><g stroke-width="5" stroke-linejoin="round"><path class="lb-flap" d="M13 24 6.5 13.5H25.5L30 24ZM51 24 57.5 13.5H38.5L34 24Z"/><path class="lb-body" d="M12.5 28.5h39v25h-39z"/></g><path class="lb-eyes" d="M20.5 39.5c1.2 3.8 6.8 3.8 8 0M35.5 39.5c1.2 3.8 6.8 3.8 8 0"/></symbol>
     </defs>
   </svg>
 
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ============ NAV ============ -->
+  <!-- The running offer. script.js fills it in and shows it only while an offer runs. -->
+  <div class="offer-bar" data-offer hidden role="region" aria-label="Current offer">
+    <div class="container offer-bar__inner">
+      <b data-offer-title></b>
+      <span class="offer-bar__short"><span data-offer-percent class="notranslate" translate="no"></span> OFF</span>
+      <span class="offer-bar__message" data-offer-message></span>
+      <a href="pricing.html#compare">Explore discounted packages</a>
+    </div>
+  </div>
+
   <header class="nav" id="nav">
     <div class="container nav__inner">
-      <a href="#top" class="logo" aria-label="Abayomi Akinruli, back to top">
-        <span class="logo__mark" aria-hidden="true">AA</span>
-        <span class="logo__text">Abayomi Akinruli</span>
+      <a href="index.html" class="logo" aria-label="LazyBox, home">
+        <svg class="logo__mark" aria-hidden="true"><use href="#lb-mark"/></svg>
+        <span class="logo__text notranslate" translate="no">LazyBox</span>
       </a>
 
       <nav class="nav__links" id="navLinks" aria-label="Main">
+        <a href="services.html">Services</a>
         <a href="projects.html">Projects</a>
+        <a href="platforms.html">Platforms</a>
         <a href="pricing.html">Pricing</a>
         <a href="about.html">About</a>
-        <a href="pricing.html#contact">Contact</a>
-        <a href="pricing.html#contact" class="btn btn--primary nav__mobile-cta">Start a project</a>
+        <a href="contact.html">Contact</a>
+        <a href="book.html" class="btn btn--primary nav__mobile-cta">Book a Meeting</a>
       </nav>
 
       <div class="nav__actions">
         <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme">
-          <svg class="icon icon--sun"><use href="#i-sun"/></svg>
-          <svg class="icon icon--moon"><use href="#i-moon"/></svg>
+          <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
         </button>
         <!-- Language menu: script.js fills the list -->
         <div class="lang notranslate" translate="no">
@@ -103,337 +123,309 @@
           </button>
           <div class="lang__menu" id="langMenu" hidden></div>
         </div>
-        <a href="pricing.html#contact" class="btn btn--primary btn--sm nav__cta">Start a project</a>
+        <a href="book.html" class="btn btn--primary btn--sm nav__cta">Book a Meeting</a>
         <button class="nav__toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </header>
+  <!-- /shared:header -->
 
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
       <div class="container hero__main">
-        <!-- Phone-only intro badge (hidden on wider screens) -->
-        <a href="about.html" class="hero__badge">
-          <img src="Assets/avatar.jpg" alt="" width="80" height="80" decoding="async" />
-          <span><strong>Abayomi Akinruli</strong><em><i class="hero__dot" aria-hidden="true"></i>Available for new projects</em></span>
-        </a>
-        <h1>Digital solutions built around your vision</h1>
-        <p class="lead">I&#39;m Abayomi Akinruli, a software developer and digital solutions builder. I create responsive websites, online stores, Telegram bots and automations that turn business ideas into practical products.</p>
+        <h1>Good Ideas Deserve Great Digital Execution</h1>
+        <p class="lead">LazyBox brings together creative and technical professionals to design, build, improve and maintain digital experiences for businesses and organisations.</p>
         <div class="hero__ctas">
-          <a href="pricing.html#contact" class="btn btn--primary btn--lg">Start a project<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a href="projects.html" class="btn btn--glass btn--lg">Explore my projects</a>
+          <a href="contact.html" class="btn btn--primary btn--lg">Start a Project<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="projects.html" class="btn btn--glass btn--lg">Explore Our Work</a>
         </div>
       </div>
-      <!-- Dotted globe turned so Lagos faces the visitor; the pin sits on Lagos -->
-      <div class="hero__stage" aria-hidden="true">
-        <div class="hero__globe">
-          <img src="Assets/globe.svg" alt="" width="1000" height="1000" />
-          <span class="hero__pin"></span>
-          <span class="hero__place">Lagos, Nigeria</span>
+      <!-- Illustration: a team working on one website, coming out of the box. The bakery is made up. -->
+      <div class="studio notranslate" translate="no" aria-hidden="true">
+        <div class="studio__flaps"><i></i><i></i></div>
+        <div class="studio__win">
+          <div class="studio__bar"><i></i><i></i><i></i><span>example.com</span></div>
+          <div class="studio__page">
+            <div class="studio__copy sel sel--design"><b>Fresh bread, baked before you wake up</b><span>Order tonight and collect it warm from seven.</span><em>Order online</em><span class="who who--design"><svg viewBox="0 0 20 20"><path d="M3 2l14 7-6 2-3 6z"/></svg><b>UI/UX design</b></span></div>
+            <div class="sel sel--shop">
+              <svg class="studio__shot" viewBox="0 0 320 200"><rect width="320" height="200" fill="#fde3cf"/><circle cx="252" cy="54" r="30" fill="#fff3e6"/><path d="M0 150h320v50H0z" fill="#e9b98f"/><path d="M62 150c-14-4-20-20-14-36 10-28 52-46 106-46s98 18 108 46c6 16 0 32-14 36z" fill="#c9793a"/><path d="M74 138c-6-6-6-14-2-22 12-22 44-36 84-36" fill="none" stroke="#e39c5c" stroke-width="9" stroke-linecap="round"/><path d="m118 84 16 40M156 78l12 44M196 84l8 38" stroke="#fbe0c0" stroke-width="8" stroke-linecap="round"/></svg>
+              <span class="who who--shop"><svg viewBox="0 0 20 20"><path d="M3 2l14 7-6 2-3 6z"/></svg><b>E-commerce</b></span>
+            </div>
+            <div class="studio__cards sel sel--front"><i></i><i></i><i></i><span class="who who--front"><svg viewBox="0 0 20 20"><path d="M3 2l14 7-6 2-3 6z"/></svg><b>Frontend</b></span></div>
+          </div>
+          <span class="who who--qa"><svg viewBox="0 0 20 20"><path d="M3 2l14 7-6 2-3 6z"/></svg><b>Testing</b></span>
         </div>
+        <div class="studio__box"><svg viewBox="0 0 118 34"><path d="M10 8c5 17 29 17 34 0M74 8c5 17 29 17 34 0"/></svg></div>
       </div>
     </section>
 
-    <!-- ============ FACTS ============ -->
-    <section class="facts" aria-label="At a glance">
-      <div class="container facts__row">
-        <p class="facts__lead">Built around you<strong>Clear, tailored and direct</strong></p>
-        <dl>
-          <div><dt>Based in</dt><dd>Lagos, Nigeria</dd></div>
-          <div><dt>Remote projects</dt><dd>Worldwide</dd></div>
-          <div><dt>Every project gets</dt><dd>A written quote</dd></div>
-        </dl>
+    <!-- ============ OFFER ============ -->
+    <section class="promo-section" data-offer hidden>
+      <div class="container">
+        <!-- prices:promo -->
+        <aside class="promo" data-offer hidden aria-label="Current offer">
+          <p class="promo__badge"><b data-offer-percent class="notranslate" translate="no"></b> OFF</p>
+          <div class="promo__text">
+            <h2 data-offer-title></h2>
+            <p data-offer-message></p>
+            <p class="promo__terms"><span data-offer-ends></span> Their prices on this site already include the discount. Optional add-ons stay at their normal prices. For custom work it applies to the starting price, and your written quote sets the final amount.</p>
+          </div>
+          <a href="pricing.html#compare" class="btn btn--white">Explore discounted packages</a>
+        </aside>
+        <!-- /prices:promo -->
+      </div>
+    </section>
+
+    <!-- ============ TIPS ============ -->
+    <section class="section" aria-labelledby="tipsTitle">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="tipsTitle">Useful Things to Know Before Building Your Website</h2>
+          <p>Pick a topic for practical advice you can use before you spend anything.</p>
+        </div>
+        <!-- js/tips.js fills this from js/tips-data.js -->
+        <div class="tips" id="tips">
+          <noscript><p>Turn on JavaScript to browse the tips, or read the <a href="faq/index.html">frequently asked questions</a>.</p></noscript>
+        </div>
       </div>
     </section>
 
     <!-- ============ SERVICES ============ -->
-    <section class="section" id="services">
+    <section class="section" id="services" data-track="service_viewed" data-track-label="Home overview">
       <div class="container">
-        <div class="bento__title">
-          <h2>From the website to the system behind it</h2>
-          <p>Websites, online stores, bots and automations from one developer, with no handoffs between suppliers.</p>
+        <div class="section__head">
+          <h2>Websites first, and everything around them</h2>
+          <p>Our specialists design and build websites and online stores, then keep them fast, safe and up to date.</p>
         </div>
-        <!-- Decorative pictures, hidden from screen readers. The website card shows two real projects; the rest are labelled "Example" -->
-        <div class="bento">
-          <article class="tile tile--wide reveal" id="websites">
-            <h3>Business websites</h3>
-            <p>Fast, responsive sites with clear navigation</p>
-            <div class="tile__art art-sites" aria-hidden="true">
-              <div class="win win--back"><i></i><i></i><i></i><img src="Assets/projects/orbital.jpg" alt="" loading="lazy" /></div>
-              <div class="win win--front"><i></i><i></i><i></i><img src="Assets/projects/academiahub.jpg" alt="" loading="lazy" /></div>
+        <!-- One panel is open at a time on wide screens (script.js); on small ones they are all open.
+             The pictures are decorative: real project pages, platform logos and Assets/services.svg. -->
+        <div class="svc-panels" id="servicePanels">
+          <article class="svc-panel is-open" data-tone="blue">
+            <div class="svc-panel__art" aria-hidden="true"><div class="svc-shots"><img src="Assets/projects/orbital.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" /><img src="Assets/projects/academiahub.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" /></div></div>
+            <h3>Websites for businesses and organisations</h3>
+            <div class="svc-panel__text">
+              <p>Business, corporate, portfolio and landing pages that say what you do and get people in touch.</p>
+              <a href="services.html#websites" class="btn btn--white btn--sm">See website services</a>
             </div>
           </article>
-
-          <article class="tile reveal" id="bots">
-            <h3>Telegram bots</h3>
-            <p>Support, alerts and custom workflows</p>
-            <div class="tile__art art-chat" aria-hidden="true">
-              <span class="tile__note">Example</span>
-              <span class="bubble bubble--me">/start</span>
-              <span class="bubble">Hi! What can I help you with today?</span>
-              <span class="keys"><b>Track my order</b><b>Today&#39;s rates</b><b>Talk to a person</b></span>
-            </div>
-          </article>
-
-          <article class="tile reveal" id="stores">
+          <article class="svc-panel" data-tone="rose">
+            <div class="svc-panel__art" aria-hidden="true"><svg class="svc-panel__draw"><use href="Assets/services.svg#store"/></svg></div>
             <h3>Online stores</h3>
-            <p>Catalogue, cart and checkout</p>
-            <div class="tile__art" aria-hidden="true">
-              <span class="tile__note">Example</span>
-              <div class="cart">
-                <div class="cart__row"><span class="cart__pic"></span><span><b>Canvas tote</b>Qty 1</span><b>$24</b></div>
-                <div class="cart__row"><span class="cart__pic cart__pic--b"></span><span><b>Enamel mug</b>Qty 2</span><b>$30</b></div>
-                <div class="cart__total"><span>Total</span><b>$54</b></div>
-                <span class="cart__pay">Checkout</span>
-              </div>
+            <div class="svc-panel__text">
+              <p>Your products, a cart and a checkout, ready to take orders.</p>
+              <a href="services.html#stores" class="btn btn--white btn--sm">See store services</a>
             </div>
           </article>
-
-          <article class="tile tile--wide reveal" id="automation">
-            <h3>API integration and automation</h3>
-            <p>Connect your tools and hand the repetitive work to code</p>
-            <div class="tile__art art-code" aria-hidden="true">
-              <span class="tile__note">Example</span>
-              <pre class="code"><i></i><i></i><i></i><small>POST /orders</small>
-{
-  "item": "Canvas tote",
-  "paid": true,
-  "notify": "telegram"
-}</pre>
-              <div class="reply"><b><em></em>Order received</b><span>Stock updated</span><span>Customer notified on Telegram</span><span>Receipt emailed</span></div>
+          <article class="svc-panel" data-tone="navy">
+            <div class="svc-panel__art" aria-hidden="true"><div class="svc-tiles"><span><img src="Assets/platforms/wordpress.svg" alt="" width="48" height="48" loading="lazy" decoding="async" /></span><span><img src="Assets/platforms/shopify.svg" alt="" width="48" height="48" loading="lazy" decoding="async" /></span><span><img src="Assets/platforms/wix.svg" alt="" width="48" height="48" loading="lazy" decoding="async" /></span><span><img src="Assets/platforms/webflow.svg" alt="" width="48" height="48" loading="lazy" decoding="async" /></span><span><img src="Assets/platforms/squarespace.svg" alt="" width="48" height="48" loading="lazy" decoding="async" /></span><span><img src="Assets/platforms/woocommerce.svg" alt="" width="48" height="48" loading="lazy" decoding="async" /></span><span><img src="Assets/platforms/react.svg" alt="" width="48" height="48" loading="lazy" decoding="async" /></span><span><img src="Assets/platforms/nextjs.svg" alt="" width="48" height="48" loading="lazy" decoding="async" /></span></div></div>
+            <h3>Platform specialists</h3>
+            <div class="svc-panel__text">
+              <p>Built on the tools you want to use, or the ones you already have.</p>
+              <a href="platforms.html" class="btn btn--white btn--sm">See the platforms</a>
             </div>
           </article>
-
-          <article class="tile tile--full reveal" id="design">
-            <div>
-              <h3>Design and ongoing support</h3>
-              <p>Branded graphics for your marketing, plus fixes and updates for what&#39;s already live</p>
+          <article class="svc-panel" data-tone="amber">
+            <div class="svc-panel__art" aria-hidden="true"><svg class="svc-panel__draw"><use href="Assets/services.svg#redesign"/></svg></div>
+            <h3>Redesign, repairs and maintenance</h3>
+            <div class="svc-panel__text">
+              <p>Better results from the website you already have, and someone to look after it.</p>
+              <a href="services.html#improve" class="btn btn--white btn--sm">See how we improve sites</a>
             </div>
-            <div class="tile__art art-design" aria-hidden="true">
-              <span class="tile__note">Example</span>
-              <div class="spec"><b>Aa</b><span><i></i><i></i><i></i><i></i></span></div>
-              <div class="reply"><b><em></em>Site care</b><span>Layout fixed on small phones</span><span>Page descriptions updated</span><span>Components refreshed</span></div>
+          </article>
+          <article class="svc-panel" data-tone="teal">
+            <div class="svc-panel__art" aria-hidden="true"><svg class="svc-panel__draw"><use href="Assets/services.svg#systems"/></svg></div>
+            <h3>The systems behind the site</h3>
+            <div class="svc-panel__text">
+              <p>API integrations, automation, Telegram bots and custom web applications.</p>
+              <a href="services.html#more" class="btn btn--white btn--sm">See integration services</a>
             </div>
           </article>
         </div>
+        <p class="section__foot"><a href="services.html" class="link-arrow">See all services<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       </div>
     </section>
 
-    <!-- ============ SERVICE DETAILS ============ -->
-    <section class="section" id="service-details">
-      <div class="container details">
-        <div class="details__head">
-          <h2>What each service includes</h2>
-        </div>
-
-        <!-- Floating tabs: one service group at a time -->
-        <div class="ftabs reveal" data-tabs>
-          <div class="ftabs__list" role="tablist" aria-label="Service groups">
-            <button class="ftabs__tab" role="tab" id="tab-build" aria-controls="panel-build" aria-selected="true">Build</button>
-            <button class="ftabs__tab" role="tab" id="tab-automate" aria-controls="panel-automate" aria-selected="false" tabindex="-1">Automate</button>
-            <button class="ftabs__tab" role="tab" id="tab-design" aria-controls="panel-design" aria-selected="false" tabindex="-1">Design &amp; Support</button>
-          </div>
-
-          <div class="ftabs__panel" role="tabpanel" id="panel-build" aria-labelledby="tab-build">
-            <p class="ftabs__lead">Websites, online stores and app interfaces built around how your business actually works.</p>
-            <div class="svc-list">
-              <details class="svc">
-                <summary>Business Website Development<svg class="icon"><use href="#i-plus"/></svg></summary>
-                <p>Professional websites for businesses, startups, personal brands and organisations.</p>
-                <ul class="dash"><li>Responsive layouts &amp; clear navigation</li><li>Contact forms</li><li>Search-engine-friendly structure</li></ul>
-              </details>
-              <details class="svc">
-                <summary>E-commerce &amp; Online Stores<svg class="icon"><use href="#i-plus"/></svg></summary>
-                <p>Product catalogues, product pages, shopping carts, checkout interfaces and order workflows.</p>
-                <ul class="dash"><li>Responsive, customer-friendly storefronts</li><li>Payment gateway integration where supported and configured</li></ul>
-                <p class="note">Every quote states whether you're getting a front-end prototype or a fully operational store.</p>
-              </details>
-              <details class="svc">
-                <summary>Front-End Development<svg class="icon"><use href="#i-plus"/></svg></summary>
-                <p>React, Next.js, TypeScript, JavaScript, HTML, CSS and Tailwind CSS.</p>
-                <ul class="dash"><li>Reusable components &amp; responsive interfaces</li><li>API integration</li><li>Debugging &amp; performance improvements</li></ul>
-              </details>
-              <details class="svc">
-                <summary>Mobile App Interfaces<svg class="icon"><use href="#i-plus"/></svg></summary>
-                <p>React Native and Expo interfaces, mobile-friendly product experiences and API-connected app features.</p>
-              </details>
-            </div>
-          </div>
-
-          <div class="ftabs__panel" role="tabpanel" id="panel-automate" aria-labelledby="tab-automate" hidden>
-            <p class="ftabs__lead">Bots and integrations that take repetitive work off your plate and keep customers informed.</p>
-            <div class="svc-list">
-              <details class="svc">
-                <summary>Telegram Bot Development<svg class="icon"><use href="#i-plus"/></svg></summary>
-                <p>Custom Telegram bots for businesses and communities.</p>
-                <ul class="dash"><li>Menus &amp; customer support flows</li><li>Automated messages &amp; notifications</li><li>Custom user workflows</li></ul>
-              </details>
-              <details class="svc">
-                <summary>Crypto Trading Bot Development<svg class="icon"><use href="#i-plus"/></svg></summary>
-                <p>Bots and interfaces that support crypto trading businesses.</p>
-                <ul class="dash"><li>Buy/sell workflows, rate displays &amp; transaction references</li><li>Customer onboarding &amp; trading notifications</li><li>Rate-posting bots &amp; scheduled crypto news</li><li>Exchange API integration where permitted</li></ul>
-                <p class="note">Credentials and transaction data are handled securely. No bot is sold as profitable or guaranteed to trade.</p>
-              </details>
-              <details class="svc">
-                <summary>API Integration &amp; Automation<svg class="icon"><use href="#i-plus"/></svg></summary>
-                <p>Connecting front-end apps to APIs and automating repetitive workflows, data exchange, notifications and supported integrations.</p>
-              </details>
-            </div>
-          </div>
-
-          <div class="ftabs__panel" role="tabpanel" id="panel-design" aria-labelledby="tab-design" hidden>
-            <p class="ftabs__lead">Branded visuals for your marketing and ongoing care for what's already live.</p>
-            <div class="svc-list">
-              <details class="svc">
-                <summary>Canva &amp; Digital Design<svg class="icon"><use href="#i-plus"/></svg></summary>
-                <p>Social media graphics, promotional materials, branded layouts, presentations and marketing assets.</p>
-              </details>
-              <details class="svc">
-                <summary>Maintenance &amp; Improvements<svg class="icon"><use href="#i-plus"/></svg></summary>
-                <p>Debugging, responsive fixes, component updates, metadata, technical improvements and ongoing development support.</p>
-              </details>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ WHY ============ -->
-    <section class="section section--white">
-      <div class="container split">
-        <div class="split__head reveal">
-          <h2>One developer. The whole build<span class="accent">.</span></h2>
-          <p>Scope, deliverables and timelines are agreed in writing before work starts, so you know exactly what you're getting.</p>
-        </div>
-        <div class="grid2">
-          <div class="point reveal"><h3>Direct communication.</h3><p>You speak with the developer writing your code, not a middleman.</p></div>
-          <div class="point reveal"><h3>Tailored to you.</h3><p>Solutions built around your requirements, audience and budget.</p></div>
-          <div class="point reveal"><h3>Responsive, user-focused design.</h3><p>Interfaces that work well on phones, tablets and desktops.</p></div>
-          <div class="point reveal"><h3>Maintainable code, carefully tested.</h3><p>Structured Git workflows, reusable components and attention to detail when debugging.</p></div>
-          <div class="point reveal"><h3>Transparent scope.</h3><p>Clear deliverables, agreed up front, with no surprises.</p></div>
-          <div class="point reveal"><h3>Practical focus.</h3><p>Every decision is aimed at what your business actually needs.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PROCESS (dark) ============ -->
-    <section class="section section--navy process-section" id="process">
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
       <div class="container">
-        <div class="split split--top">
-          <div class="split__head reveal">
-            <h2>Start from where you are<span class="accent">.</span></h2>
-          </div>
-          <div class="cols3">
-            <div class="col reveal">
-              <span class="num">01</span>
-              <h3>A new website or store</h3>
-              <p class="col__desc">You know what the business needs. The site or product still has to be designed, built and launched.</p>
-              <a href="#services" class="link-arrow link-arrow--light">Explore build services</a>
-            </div>
-            <div class="col reveal">
-              <span class="num">02</span>
-              <h3>Repetitive work to automate</h3>
-              <p class="col__desc">Customer messages, rates or orders are handled by hand and it's slowing you down.</p>
-              <a href="pricing.html#contact" class="link-arrow link-arrow--light">Discuss automation</a>
-            </div>
-            <div class="col reveal">
-              <span class="num">03</span>
-              <h3>Something already live</h3>
-              <p class="col__desc">Your site works but needs fixes, updates, better metadata or a refresh.</p>
-              <a href="pricing.html#contact" class="link-arrow link-arrow--light">Ask about support</a>
-            </div>
-          </div>
+        <div class="section__head">
+          <h2>Selected projects</h2>
+          <p>Real websites that people in our community have worked on.</p>
         </div>
-
-        <ol class="steps">
-          <li class="reveal"><span class="num">01</span><h3>Discover</h3><p>Understand your goals, requirements and audience.</p></li>
-          <li class="reveal"><span class="num">02</span><h3>Plan &amp; Design</h3><p>Define the solution, structure and user experience.</p></li>
-          <li class="reveal"><span class="num">03</span><h3>Build &amp; Test</h3><p>Develop the product, integrate the services it needs and test that it works.</p></li>
-          <li class="reveal"><span class="num">04</span><h3>Launch &amp; Improve</h3><p>Deploy, document, and provide agreed maintenance or improvements.</p></li>
-        </ol>
+        <!-- script.js fills this from js/projects-data.js -->
+        <div class="works" id="projectList" data-heading="h3">
+          <noscript><p>Turn on JavaScript to see the projects.</p></noscript>
+        </div>
       </div>
     </section>
 
+    <!-- ============ HOW WE WORK ============ -->
+    <section class="section process-section" id="process">
+      <div class="container">
+        <div class="section__head">
+          <h2>One team, one point of contact</h2>
+          <p>You explain what you need once. We bring in the right specialists, coordinate the work and stay responsible for the result.</p>
+        </div>
+        <ol class="steps">
+          <li class="reveal"><span class="num">01</span><h3>Tell us your idea</h3><p>Send a short enquiry. We review it and ask what we need to know.</p></li>
+          <li class="reveal"><span class="num">02</span><h3>Agree the scope</h3><p>You get a written quote with deliverables, timeline and cost.</p></li>
+          <li class="reveal"><span class="num">03</span><h3>Build together</h3><p>Suitable specialists take on the tasks, and the work is reviewed and tested.</p></li>
+          <li class="reveal"><span class="num">04</span><h3>Launch and support</h3><p>We deliver the finished project and can look after it from there.</p></li>
+        </ol>
+        <p class="section__foot"><a href="about.html" class="link-arrow">How the community works<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+    </section>
+
+    <!-- ============ PRICES ============ -->
+    <section class="section" id="prices">
+      <div class="container split">
+        <div class="split__head">
+          <h2>Prices you can plan around</h2>
+          <p>Starting prices for the most common projects. You get a written quote for yours.</p>
+          <div class="currency" role="group" aria-label="Currency">
+            <button type="button" class="currency__btn" data-currency="ngn" aria-pressed="true">₦ NGN</button>
+            <button type="button" class="currency__btn" data-currency="usd" aria-pressed="false">$ USD</button>
+            <button type="button" class="currency__btn" data-currency="gbp" aria-pressed="false">£ GBP</button>
+          </div>
+        </div>
+        <div>
+        <!-- prices:home -->
+        <ul class="rates rates--home">
+          <li><a href="pricing.html#compare"><span>Landing Page</span><span><span class="money notranslate" translate="no" data-discount data-price="landing" data-ngn="50000">₦50,000</span></span></a></li>
+          <li><a href="pricing.html#compare"><span>Business Website</span><span><span class="money notranslate" translate="no" data-discount data-price="business" data-ngn="120000">₦120,000</span></span></a></li>
+          <li><a href="pricing.html#compare"><span>Professional Website</span><span><span class="money notranslate" translate="no" data-discount data-price="professional" data-ngn="200000">₦200,000</span></span></a></li>
+          <li><a href="pricing.html#package-ecommerce"><span>E-commerce Website</span><span>From <span class="money notranslate" translate="no" data-discount data-price="ecommerce" data-ngn="250000">₦250,000</span></span></a></li>
+          <li><a href="pricing.html#package-custom"><span>Custom Website / Web Application</span><span>From <span class="money notranslate" translate="no" data-discount data-price="custom" data-ngn="350000">₦350,000</span></span></a></li>
+        </ul>
+        <!-- /prices:home -->
+        <p class="section__foot"><a href="pricing.html" class="link-arrow">Compare packages and add-ons<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLATFORMS ============ -->
+    <section class="section" id="platforms">
+      <div class="container">
+        <div class="section__head">
+          <h2>Platforms we work with</h2>
+          <p>Website builders, online store platforms and custom code. If you haven't chosen one, we'll help you decide.</p>
+        </div>
+        <ul class="plogos">
+          <li><span class="plogo"><img src="Assets/platforms/wordpress.svg" alt="" width="26" height="26" loading="lazy" decoding="async" /></span>WordPress</li>
+          <li><span class="plogo"><img src="Assets/platforms/shopify.svg" alt="" width="26" height="26" loading="lazy" decoding="async" /></span>Shopify</li>
+          <li><span class="plogo plogo--wide"><img src="Assets/platforms/wix.svg" alt="" width="26" height="26" loading="lazy" decoding="async" /></span>Wix</li>
+          <li><span class="plogo"><img src="Assets/platforms/webflow.svg" alt="" width="26" height="26" loading="lazy" decoding="async" /></span>Webflow</li>
+          <li><span class="plogo"><img src="Assets/platforms/squarespace.svg" alt="" width="26" height="26" loading="lazy" decoding="async" /></span>Squarespace</li>
+          <li><span class="plogo plogo--wide"><img src="Assets/platforms/woocommerce.svg" alt="" width="26" height="26" loading="lazy" decoding="async" /></span>WooCommerce</li>
+          <li><span class="plogo"><img src="Assets/platforms/magento.svg" alt="" width="26" height="26" loading="lazy" decoding="async" /></span>Magento</li>
+          <li><span class="plogo"><img src="Assets/platforms/drupal.svg" alt="" width="26" height="26" loading="lazy" decoding="async" /></span>Drupal</li>
+          <li><span class="plogo"><img src="Assets/platforms/react.svg" alt="" width="26" height="26" loading="lazy" decoding="async" /></span>React</li>
+          <li><span class="plogo"><img src="Assets/platforms/nextjs.svg" alt="" width="26" height="26" loading="lazy" decoding="async" /></span>Next.js</li>
+        </ul>
+        <p class="section__foot"><a href="platforms.html" class="link-arrow">What we do on each platform<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+    </section>
+
+    <!-- ============ MEETINGS ============ -->
+    <section class="section" id="meet">
+      <div class="container">
+        <div class="meet">
+          <div class="meet__copy">
+            <h2>Talk your project through with us</h2>
+            <p>Pick a time that suits you and tell us what you have in mind. The first meeting is free, and you don&#39;t need a finished brief.</p>
+            <a href="book.html" class="btn btn--primary btn--lg">Book a Meeting<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <ul class="meet__types">
+            <li><a href="book.html?type=discovery"><b>Discovery Meeting</b><span>15–20 minutes, free</span><span>Your idea, your business and which services fit.</span></a></li>
+            <li><a href="book.html?type=consultation"><b>Project Consultation</b><span>30 minutes, free initially</span><span>Scope, budget, timing and the right platform.</span></a></li>
+            <li><a href="book.html?type=technical"><b>Technical Consultation</b><span>30–60 minutes, by arrangement</span><span>Complex projects, integrations and existing sites.</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ============ CLOSING CALL TO ACTION ============ -->
+  <!-- shared:cta -->
   <section class="cta-wrap" aria-labelledby="ctaTitle">
     <div class="container">
       <div class="cta-card">
-        <img class="cta-card__photo" src="Assets/abayomi.jpg" alt="" width="800" height="1000" loading="lazy" decoding="async" />
         <div class="cta-card__copy">
           <h2 id="ctaTitle">Have something you want built?</h2>
-          <p>Tell me what you need. It starts with a free call and a written quote.</p>
-          <a href="pricing.html#contact" class="btn btn--white">Start a project<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p>Tell our team what you need. It starts with a free meeting and a written quote.</p>
+          <div class="cta-card__actions">
+            <a href="contact.html" class="btn btn--white">Start a project<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="book.html" class="btn btn--line">Book a meeting</a>
+          </div>
         </div>
+        <svg class="cta-card__box" aria-hidden="true"><use href="#lb-mark"/></svg>
       </div>
     </div>
   </section>
+  <!-- /shared:cta -->
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer footer--cta">
+  <!-- shared:footer -->
+  <footer class="footer">
     <div class="footer__dark">
-      <nav class="container footer__grid" aria-label="Footer">
-        <div>
-          <h2 class="footer__title">Services</h2>
-          <ul>
-            <li><a href="#websites">Business websites</a></li>
-            <li><a href="#stores">Online stores</a></li>
-            <li><a href="#bots">Telegram bots</a></li>
-            <li><a href="#automation">API and automation</a></li>
-            <li><a href="#design">Design and support</a></li>
-          </ul>
+      <div class="container footer__top">
+        <div class="footer__brand">
+          <a href="index.html" class="logo logo--light" aria-label="LazyBox, home">
+            <svg class="logo__mark" aria-hidden="true"><use href="#lb-mark"/></svg>
+            <span class="logo__text notranslate" translate="no">LazyBox</span>
+          </a>
+          <p>A community of digital professionals working together to deliver websites, online stores and technical solutions.</p>
+          <a class="footer__platforms" href="platforms.html">Platforms We Work With<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <div>
-          <h2 class="footer__title">Pricing</h2>
-          <ul>
-            <li><a href="pricing.html#panel-pr-bundles">Bundles</a></li>
-            <li><a href="pricing.html#panel-pr-web">Website packages</a></li>
-            <li><a href="pricing.html#panel-pr-care">Care plans</a></li>
-            <li><a href="pricing.html#panel-pr-extra">Additional services</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="footer__title">Explore</h2>
-          <ul>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="#process">Process</a></li>
-            <li><a href="faq/index.html">FAQ</a></li>
-            <li><a href="pricing.html#contact">Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer__contact">
-          <h2 class="footer__title">Get in touch</h2>
-          <ul>
-            <li><a href="mailto:abayomiakinruli@gmail.com">abayomiakinruli@<wbr>gmail.com</a></li>
-            <li><a href="tel:+2348153978826">+234 815 397 8826</a></li>
-            <li><a href="https://wa.me/2348153978826" target="_blank" rel="noopener">WhatsApp</a></li>
-          </ul>
-        </div>
-      </nav>
-      <div class="container footer__row">
-        <p>Available for remote projects worldwide</p>
-        <a href="pricing.html#contact">Start a project<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <nav class="footer__grid" aria-label="Footer">
+          <div>
+            <h2 class="footer__title">Services</h2>
+            <ul>
+              <li><a href="services.html#websites">New websites</a></li>
+              <li><a href="services.html#stores">Online stores</a></li>
+              <li><a href="services.html#improve">Redesign and care</a></li>
+              <li><a href="services.html#more">More services</a></li>
+              <li><a href="pricing.html">Pricing</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer__title">Explore</h2>
+            <ul>
+              <li><a href="projects.html">Projects</a></li>
+              <li><a href="about.html">About the community</a></li>
+              <li><a href="faq/index.html">FAQ</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="book.html">Book a meeting</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer__title">Legal</h2>
+            <ul>
+              <li><a href="privacy.html">Privacy policy</a></li>
+              <li><a href="terms.html">Terms of service</a></li>
+              <li><a href="admin/index.html" rel="nofollow">Team sign-in</a></li>
+            </ul>
+          </div>
+        </nav>
       </div>
-      <!-- The light strip below curves up around the monogram -->
+      <!-- The light strip below curves up around the mark -->
       <svg class="footer__curve" viewBox="0 0 224 58" aria-hidden="true"><path d="M0 58C52 58 56 0 112 0s60 58 112 58Z"/></svg>
     </div>
     <div class="container footer__base">
-      <a href="#top" class="footer__badge" aria-label="Back to top">AA</a>
-      <p>© <span id="year">2026</span> Abayomi Akinruli</p>
-      <ul class="footer__social">
-        <li><a href="https://github.com/abayomiakinruli" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
-        <li><a href="https://www.linkedin.com/in/abayomi-akinruli-98a190213" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
-        <li><a href="https://wa.me/2348153978826" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></a></li>
-        <li><a href="mailto:abayomiakinruli@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
-      </ul>
+      <a href="#main" class="footer__badge" aria-label="Back to top"><svg aria-hidden="true"><use href="#lb-mark"/></svg></a>
+      <p>© <span id="year">2026</span> LazyBox</p>
+      <p>Working with clients worldwide</p>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="js/projects-data.js" defer></script>
+  <script src="js/tips-data.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/tips.js" defer></script>
+  <script src="js/chat.js" defer></script>
+  <!-- /shared:footer -->
 </body>
 </html>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Drawings for the homepage service panels. currentColor is the panel's own colour. -->
+  <symbol id="store" viewBox="0 0 600 340">
+    <rect x="60" y="24" width="390" height="340" rx="22" fill="#fff"/>
+    <path d="M60 46a22 22 0 0 1 22-22h346a22 22 0 0 1 22 22v44H60z" fill="currentColor" opacity=".16"/>
+    <path d="M60 90h390v14a24 20 0 0 1-48.750 0 24 20 0 0 1-48.750 0 24 20 0 0 1-48.750 0 24 20 0 0 1-48.750 0 24 20 0 0 1-48.750 0 24 20 0 0 1-48.750 0 24 20 0 0 1-48.750 0 24 20 0 0 1-48.750 0z" fill="currentColor"/>
+    <g fill="currentColor"><rect x="84" y="48" width="96" height="18" rx="9"/><rect x="330" y="51" width="40" height="11" rx="5.500" opacity=".5"/><rect x="382" y="51" width="44" height="11" rx="5.500" opacity=".5"/></g>
+    <rect x="84" y="144" width="104" height="112" rx="14" fill="#fde3cf"/><rect x="203" y="144" width="104" height="112" rx="14" fill="#cfe0ff"/><rect x="322" y="144" width="104" height="112" rx="14" fill="#c9f0f2"/>
+    <path d="M121 186v-8a15 15 0 0 1 30 0v8" fill="none" stroke="#a85509" stroke-width="5" stroke-linecap="round"/><path d="M111 184h50l5 50h-60z" fill="#a85509"/>
+    <path d="M272 184h10a14 14 0 0 1 0 28h-10" fill="none" stroke="#083f9e" stroke-width="6"/><path d="M228 174h46v42a14 14 0 0 1-14 14h-18a14 14 0 0 1-14-14z" fill="#083f9e"/>
+    <path d="M374 164v14" stroke="#0b7f86" stroke-width="5"/><path d="M360 178h28l14 32h-56z" fill="#0b7f86"/><path d="M374 210v20m-15 4h30" stroke="#0b7f86" stroke-width="5" stroke-linecap="round"/>
+    <g fill="currentColor"><rect x="84" y="270" width="72" height="11" rx="5.500"/><rect x="203" y="270" width="84" height="11" rx="5.500"/><rect x="322" y="270" width="60" height="11" rx="5.500"/><g opacity=".35"><rect x="84" y="290" width="46" height="9" rx="4.500"/><rect x="203" y="290" width="46" height="9" rx="4.500"/><rect x="322" y="290" width="46" height="9" rx="4.500"/></g></g>
+    <g transform="rotate(5 484 218)"><rect x="396" y="134" width="172" height="164" rx="22" fill="#10182a" opacity=".16" transform="translate(4 12)"/><rect x="396" y="134" width="172" height="164" rx="22" fill="#fff"/><circle cx="482" cy="190" r="33" fill="currentColor"/><path d="m467 191 11 11 20-23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="430" y="240" width="104" height="13" rx="6.500" fill="currentColor"/><rect x="448" y="264" width="68" height="10" rx="5" fill="currentColor" opacity=".35"/></g>
+  </symbol>
+  <symbol id="redesign" viewBox="0 0 600 340">
+    <rect x="50" y="24" width="500" height="340" rx="22" fill="#fff"/>
+    <path d="M50 46a22 22 0 0 1 22-22h222v340H50z" fill="#d9d4cf"/>
+    <g fill="#9c948c"><rect x="74" y="46" width="60" height="12"/><rect x="146" y="50" width="34" height="8"/><rect x="186" y="44" width="50" height="8"/><rect x="214" y="58" width="58" height="8"/><rect x="74" y="92" width="150" height="16" transform="rotate(-3 74 92)"/><rect x="74" y="118" width="196" height="8"/><rect x="74" y="132" width="164" height="8"/><rect x="74" y="146" width="186" height="8"/><rect x="74" y="160" width="120" height="8"/></g>
+    <rect x="74" y="188" width="92" height="76" fill="none" stroke="#9c948c" stroke-width="4"/><path d="m74 188 92 76m0-76-92 76" stroke="#9c948c" stroke-width="4"/><rect x="180" y="206" width="90" height="26" fill="#b5aca3"/><rect x="194" y="244" width="66" height="8" fill="#9c948c"/><rect x="74" y="284" width="180" height="8" fill="#9c948c"/><rect x="74" y="300" width="140" height="8" fill="#9c948c"/>
+    <g fill="currentColor"><rect x="326" y="46" width="52" height="14" rx="7"/><g opacity=".35"><rect x="420" y="49" width="28" height="8" rx="4"/><rect x="456" y="49" width="28" height="8" rx="4"/></g><rect x="494" y="43" width="36" height="20" rx="10"/><rect x="326" y="94" width="190" height="20" rx="8"/><rect x="326" y="122" width="132" height="20" rx="8"/><rect x="326" y="156" width="86" height="28" rx="14"/></g>
+    <rect x="326" y="206" width="204" height="134" rx="16" fill="#fde3cf"/><circle cx="484" cy="240" r="17" fill="#f2a15a"/><path d="m326 324 62-70 46 48 30-26 66 58v6H326z" fill="currentColor"/>
+    <path d="M300 10v340" stroke="#10182a" stroke-width="6"/><circle cx="300" cy="180" r="30" fill="#10182a"/><path d="m291 169-11 11 11 11m18-22 11 11-11 11" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="systems" viewBox="0 0 600 340">
+    <g fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="3 13" stroke-linecap="round" opacity=".75"><path d="M170 92h60a30 30 0 0 1 30 30v20M430 92h-60a30 30 0 0 0-30 30v20M160 260h70M440 260h-70"/></g>
+    <rect x="42" y="42" width="138" height="100" rx="20" fill="#fff"/><g fill="currentColor"><circle cx="62" cy="62" r="4"/><circle cx="76" cy="62" r="4"/><circle cx="90" cy="62" r="4"/><rect x="60" y="82" width="70" height="12" rx="6"/><rect x="60" y="104" width="100" height="8" rx="4" opacity=".35"/><rect x="60" y="118" width="80" height="8" rx="4" opacity=".35"/></g>
+    <path d="M440 42h98a20 20 0 0 1 20 20v52a20 20 0 0 1-20 20h-54l-26 24v-24h-18a20 20 0 0 1-20-20V62a20 20 0 0 1 20-20z" fill="#fff"/><g fill="currentColor"><circle cx="464" cy="88" r="8"/><circle cx="489" cy="88" r="8"/><circle cx="514" cy="88" r="8"/></g>
+    <path d="M48 226c0-12 25-20 54-20s54 8 54 20v68c0 12-25 20-54 20s-54-8-54-20z" fill="#fff"/><g fill="none" stroke="currentColor" stroke-width="5" opacity=".7"><path d="M48 228c0 12 25 20 54 20s54-8 54-20M48 260c0 12 25 20 54 20s54-8 54-20"/></g>
+    <rect x="444" y="208" width="114" height="106" rx="20" fill="#fff"/><g fill="currentColor"><rect x="466" y="262" width="14" height="32" rx="4" opacity=".4"/><rect x="488" y="246" width="14" height="48" rx="4" opacity=".6"/><rect x="510" y="228" width="14" height="66" rx="4"/></g>
+    <path d="M206 170h72l22 30h-76zm188 0h-72l-22 30h76z" fill="#2f7bff" stroke="#2f7bff" stroke-width="10" stroke-linejoin="round"/><rect x="220" y="196" width="160" height="124" rx="10" fill="#fff"/><path d="M250 244c5 16 28 16 33 0m34 0c5 16 28 16 33 0" fill="none" stroke="#10182a" stroke-width="11" stroke-linecap="round"/>
+  </symbol>
+</svg>

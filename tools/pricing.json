@@ -1,0 +1,59 @@
+{
+  "_": "THE ONLY PLACE FOR PRICES. Normal prices, in Nigerian naira: offers are set in the dashboard under Promotions, never here, and apply to \"packages\" and to \"services\" with \"start\", not to the optional add-ons. After a change run: node tools/sync-pages.mjs, then deploy the chat and enquiry functions again.",
+  "packages": [
+    { "id": "landing", "tier": "Basic", "name": "Landing Page", "price": 50000, "service": "Landing page",
+      "for": "One page for a launch, an offer or a new business.", "pages": "1 page", "revisions": "2 revisions", "delivery": "24 hours",
+      "includes": ["One professionally designed page", "Mobile responsive", "Contact form or WhatsApp integration", "Basic SEO"] },
+    { "id": "business", "tier": "Standard", "name": "Business Website", "price": 120000, "service": "Business or corporate website",
+      "for": "A complete site that explains what you do and how to reach you.", "pages": "Up to 5 pages", "revisions": "2 revisions", "delivery": "2–3 days",
+      "includes": ["Responsive design", "Contact form and WhatsApp integration", "Basic SEO", "Social media integration"] },
+    { "id": "professional", "tier": "Premium", "name": "Professional Website", "price": 200000, "service": "Business or corporate website",
+      "for": "Everything in the Business Website, plus a customised design and a blog or CMS you can publish to.", "pages": "Up to 10 pages", "revisions": "3 revisions", "delivery": "3–5 days",
+      "plus": "business", "includes": ["Everything in the Business Website", "Customised design", "Blog or CMS integration", "Advanced contact forms", "SEO optimisation", "Analytics integration"] },
+    { "id": "ecommerce", "name": "E-commerce Website", "price": 250000, "from": true, "service": "E-commerce store",
+      "for": "A complete online store, on Shopify or another platform, with everything needed to take orders.", "revisions": "3 revisions", "delivery": "10 days",
+      "includes": ["Online store setup", "Product catalogue", "Shopping cart and checkout", "Payment gateway integration", "Basic inventory management", "Mobile optimisation"] },
+    { "id": "custom", "name": "Custom Website / Web Application", "price": 350000, "from": true, "service": "Custom web application",
+      "for": "Software shaped around the way your organisation works.", "revisions": "Agreed in your quote", "delivery": "Agreed in your quote", "quoted": true,
+      "includes": ["User accounts and dashboards", "Database integration", "Custom functionality", "API integrations", "Admin management", "Security and testing"] }
+  ],
+  "compare": [
+    ["Pages", "1", "Up to 5", "Up to 10"],
+    ["Professionally designed", true, true, true],
+    ["Works on phones and tablets", true, true, true],
+    ["Basic SEO", true, true, true],
+    ["Contact", "Form or WhatsApp", "Form and WhatsApp", "Form and WhatsApp"],
+    ["Social media integration", false, true, true],
+    "Only in Professional",
+    ["Customised design", false, false, true],
+    ["Blog or CMS", false, false, true],
+    ["Advanced contact forms", false, false, true],
+    ["SEO optimisation", false, false, true],
+    ["Analytics", false, false, true],
+    "What to expect"
+  ],
+  "services": [
+    { "id": "redesign", "name": "Website redesign", "price": 40000, "start": true, "service": "Website redesign" },
+    { "id": "wordpress", "name": "WordPress installation and setup", "price": 35000, "start": true, "service": "WordPress website",
+      "note": "Installation and setup of a site you can edit yourself. Custom themes and plugins are quoted separately." },
+    { "id": "wix", "name": "Wix website", "price": 50000, "start": true, "service": "Wix website" },
+    { "id": "shopify", "name": "Shopify store setup", "price": 80000, "start": true, "service": "Shopify store",
+      "note": "Initial setup and basic customisation with an existing theme. A complete store is the E-commerce Website package.",
+      "covers": ["Initial Shopify account setup", "Store settings configuration", "Existing theme installation and configuration", "Basic store customisation", "Essential setup guidance"],
+      "extra": ["Custom theme development", "Premium theme purchases", "Paid applications", "Extensive product uploads", "Complex custom functionality"] },
+    { "id": "maintenance", "name": "Website maintenance", "price": 15000, "monthly": true },
+    { "id": "seo", "name": "Basic SEO setup", "price": 25000, "includedIn": ["landing", "business", "professional"] },
+    { "id": "speed", "name": "Website speed optimisation", "price": 20000 },
+    { "id": "bugs", "name": "Website bug fixes", "price": 5000 },
+    { "id": "domain", "name": "Domain and hosting setup", "price": 10000, "note": "Our work only. The domain and hosting are paid to the provider." },
+    { "id": "logo", "name": "Logo design", "price": 15000 }
+  ],
+  "excluded": [
+    ["Domain registration", "The yearly fee for your web address."],
+    ["Hosting subscriptions", "The monthly or yearly cost of keeping the site online."],
+    ["Platform subscriptions", "Plans from Shopify, Wix, Webflow and similar services."],
+    ["Premium plugins and themes", "Paid licences, if your project needs any."],
+    ["Payment provider charges", "Fees that the provider takes from each sale."],
+    ["Work outside the package", "Extra pages, features or revisions. We quote them before starting."]
+  ]
+}

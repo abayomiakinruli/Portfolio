@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service | LazyBox</title>
+  <meta name="description" content="The terms for using the LazyBox website and assistant, and how project agreements, quotes and prices work." />
+  <!-- Edit the shared parts in tools/partials/, then run: node tools/sync-pages.mjs -->
+  <!-- shared:head -->
+  <meta name="author" content="LazyBox" />
+  <meta name="theme-color" content="#bcd8ff" />
+  <link rel="canonical" href="https://abayomiakinruli.github.io/Portfolio/terms.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LazyBox" />
+  <meta property="og:title" content="Terms of Service | LazyBox" />
+  <meta property="og:description" content="The terms for using the LazyBox website and assistant, and how project agreements, quotes and prices work." />
+  <meta property="og:url" content="https://abayomiakinruli.github.io/Portfolio/terms.html" />
+  <meta property="og:image" content="https://abayomiakinruli.github.io/Portfolio/Assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LazyBox: good ideas deserve great digital execution" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Terms of Service | LazyBox" />
+  <meta name="twitter:description" content="The terms for using the LazyBox website and assistant, and how project agreements, quotes and prices work." />
+  <meta name="twitter:image" content="https://abayomiakinruli.github.io/Portfolio/Assets/og-image.jpg" />
+  <link rel="icon" href="Assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
+  <link rel="preload" href="Assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Settings, then the language list and the visitor's saved choice -->
+  <script src="config.js"></script>
+  <script src="lang.js"></script>
+  <!-- Mark JavaScript as available and apply the saved theme before first paint -->
+  <script>
+    document.documentElement.classList.add("js");
+    try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <!-- /shared:head -->
+</head>
+<body>
+  <!-- shared:header -->
+  <!-- Icons (24×24, stroke) and the LazyBox mark -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 9h8M8 13h5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18a13.5 13.5 0 0 1 0-18Z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="lb-mark" viewBox="0 6 64 55"><g stroke-width="5" stroke-linejoin="round"><path class="lb-flap" d="M13 24 6.5 13.5H25.5L30 24ZM51 24 57.5 13.5H38.5L34 24Z"/><path class="lb-body" d="M12.5 28.5h39v25h-39z"/></g><path class="lb-eyes" d="M20.5 39.5c1.2 3.8 6.8 3.8 8 0M35.5 39.5c1.2 3.8 6.8 3.8 8 0"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- The running offer. script.js fills it in and shows it only while an offer runs. -->
+  <div class="offer-bar" data-offer hidden role="region" aria-label="Current offer">
+    <div class="container offer-bar__inner">
+      <b data-offer-title></b>
+      <span class="offer-bar__short"><span data-offer-percent class="notranslate" translate="no"></span> OFF</span>
+      <span class="offer-bar__message" data-offer-message></span>
+      <a href="pricing.html#compare">Explore discounted packages</a>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="logo" aria-label="LazyBox, home">
+        <svg class="logo__mark" aria-hidden="true"><use href="#lb-mark"/></svg>
+        <span class="logo__text notranslate" translate="no">LazyBox</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Main">
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="platforms.html">Platforms</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="book.html" class="btn btn--primary nav__mobile-cta">Book a Meeting</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <!-- Language menu: script.js fills the list -->
+        <div class="lang notranslate" translate="no">
+          <button class="icon-btn lang__btn" type="button" aria-label="Choose language" aria-expanded="false" aria-controls="langMenu">
+            <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+          </button>
+          <div class="lang__menu" id="langMenu" hidden></div>
+        </div>
+        <a href="book.html" class="btn btn--primary btn--sm nav__cta">Book a Meeting</a>
+        <button class="nav__toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- /shared:header -->
+
+  <main id="main">
+    <section class="page-intro">
+      <div class="container">
+        <h1>Terms of service</h1>
+        <p class="lead">The rules for using this website. Last updated 30 December 2026.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container"><div class="legal">
+        <h2 id="using">Using this website</h2>
+        <p>You may browse the site, use its tools and send genuine enquiries. Please don&#39;t try to break, overload or misuse it, send spam, or pretend to be someone else.</p>
+
+        <h2 id="projects">Projects and quotes</h2>
+        <p>Sending an enquiry doesn&#39;t create a contract or oblige you to buy anything. Work starts only after we have both agreed a written quote that sets out the scope, deliverables, timeline and price. If that agreement and this page say different things, the agreement counts.</p>
+
+        <h2 id="prices">Prices</h2>
+        <p>Prices on this site are starting prices in Nigerian naira, not a promise that every project can be done for that amount. Dollar and pound amounts are estimates converted from the naira price, and we confirm the final price in your quote. Delivery times are estimates and start once we have both agreed the quote. Your written quote sets the price, dates and number of revisions. Domains, hosting, platform subscriptions, premium plugins and other third-party costs are extra unless the quote says otherwise.</p>
+
+        <h2 id="offers">Offers and discounts</h2>
+        <p>An offer lowers the starting prices of website packages, online stores, custom builds, and setup and redesign services while it runs. Maintenance and the other optional add-ons stay at their normal prices. The discount is taken off the naira price once, and offers can&#39;t be combined. For custom work it applies to the starting price only: your written quote sets the final amount and says how the discount was applied.</p>
+        <p>We may extend, change or end an offer at any time. That doesn&#39;t change a quote we have both agreed. The discount doesn&#39;t cover domains, hosting, subscriptions, premium themes, paid apps or other costs paid to someone else.</p>
+
+        <h2 id="meetings">Meetings</h2>
+        <p>Booking a meeting is not a contract. Discovery Meetings are free, and the first Project Consultation is free. If a Technical Consultation needs a fee, we agree it with you before we confirm. Please cancel or move a meeting you can&#39;t attend, using the private link from your booking. Keep that link to yourself, because anyone who has it can change the meeting. We may need to move or decline one too, and will tell you if we do.</p>
+
+        <h2 id="assistant">The assistant</h2>
+        <p>The LazyBox Assistant uses artificial intelligence and can make mistakes. Its answers are general information, not a quote, a promise or professional advice. Check anything important with our team.</p>
+
+        <h2 id="content">Content and trademarks</h2>
+        <p>The LazyBox name, logo, text and design belong to LazyBox. Platform and project names, logos and screenshots belong to their owners and don&#39;t imply a partnership or endorsement.</p>
+
+        <h2 id="links">Links to other websites</h2>
+        <p>We link to websites that we don&#39;t control and are not responsible for what they publish.</p>
+
+        <h2 id="availability">Availability</h2>
+        <p>We try to keep the site accurate and working, but we can&#39;t promise that it will always be available or free of errors. Nothing here limits rights that the law gives you.</p>
+
+        <h2 id="contact">Questions</h2>
+        <p>Use the <a href="contact.html">contact page</a>. See also our <a href="privacy.html">privacy policy</a>.</p>
+      </div></div>
+    </section>
+  </main>
+
+  <!-- shared:footer -->
+  <footer class="footer">
+    <div class="footer__dark">
+      <div class="container footer__top">
+        <div class="footer__brand">
+          <a href="index.html" class="logo logo--light" aria-label="LazyBox, home">
+            <svg class="logo__mark" aria-hidden="true"><use href="#lb-mark"/></svg>
+            <span class="logo__text notranslate" translate="no">LazyBox</span>
+          </a>
+          <p>A community of digital professionals working together to deliver websites, online stores and technical solutions.</p>
+          <a class="footer__platforms" href="platforms.html">Platforms We Work With<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <nav class="footer__grid" aria-label="Footer">
+          <div>
+            <h2 class="footer__title">Services</h2>
+            <ul>
+              <li><a href="services.html#websites">New websites</a></li>
+              <li><a href="services.html#stores">Online stores</a></li>
+              <li><a href="services.html#improve">Redesign and care</a></li>
+              <li><a href="services.html#more">More services</a></li>
+              <li><a href="pricing.html">Pricing</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer__title">Explore</h2>
+            <ul>
+              <li><a href="projects.html">Projects</a></li>
+              <li><a href="about.html">About the community</a></li>
+              <li><a href="faq/index.html">FAQ</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="book.html">Book a meeting</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer__title">Legal</h2>
+            <ul>
+              <li><a href="privacy.html">Privacy policy</a></li>
+              <li><a href="terms.html">Terms of service</a></li>
+              <li><a href="admin/index.html" rel="nofollow">Team sign-in</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <!-- The light strip below curves up around the mark -->
+      <svg class="footer__curve" viewBox="0 0 224 58" aria-hidden="true"><path d="M0 58C52 58 56 0 112 0s60 58 112 58Z"/></svg>
+    </div>
+    <div class="container footer__base">
+      <a href="#main" class="footer__badge" aria-label="Back to top"><svg aria-hidden="true"><use href="#lb-mark"/></svg></a>
+      <p>© <span id="year">2026</span> LazyBox</p>
+      <p>Working with clients worldwide</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/chat.js" defer></script>
+  <!-- /shared:footer -->
+</body>
+</html>

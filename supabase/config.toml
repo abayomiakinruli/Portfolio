@@ -1,0 +1,26 @@
+# Settings for the Supabase command-line tool. Replace the id with your project's
+# reference (the letters in https://<reference>.supabase.co).
+project_id = "your-project-ref"
+
+[auth]
+# Nobody can create an account from the outside. Administrators are invited by hand.
+enable_signup = false
+
+# These are called by visitors who are not signed in. Each one checks the
+# origin, the input and the request limits itself.
+[functions.chat]
+verify_jwt = false
+[functions.enquiry]
+verify_jwt = false
+[functions.track]
+verify_jwt = false
+[functions.promotion]
+verify_jwt = false
+[functions.meetings]
+verify_jwt = false
+# Checks the sign-in and the administrator list itself
+[functions.meetings-admin]
+verify_jwt = false
+# Called by the database every five minutes, with its own secret
+[functions.meeting-jobs]
+verify_jwt = false

@@ -10,9 +10,9 @@
 // Translations open in Google Translate, which reads the LIVE site, so
 // edited pages must be published before the changes can be translated.
 // ---------------------------------------------------------
-const SITE_HOST = "abayomiakinruli.github.io";
-const SITE_PATH = "/Portfolio/";
-const TRANSLATE_HOST = `${SITE_HOST.replace(/\./g, "-")}.translate.goog`;
+// The site address comes from config.js
+const { hostname: SITE_HOST, pathname: SITE_PATH } = new URL(window.LAZYBOX.siteUrl);
+const TRANSLATE_HOST = `${SITE_HOST.replace(/-/g, "--").replace(/\./g, "-")}.translate.goog`;
 
 // code: Google Translate code · name: shown in the menu
 // ask / yes: the offer shown to visitors whose browser uses that language
@@ -63,9 +63,11 @@ function saveLanguage(code) {
   try { localStorage.setItem("lang", code); } catch (e) { /* storage unavailable */ }
 }
 
+// A private meeting link is never handed to the translation service
+const pageHash = () => (location.hash.startsWith("#meeting=") ? "" : location.hash);
 const sitePage = () => SITE_PATH + location.pathname.match(/(faq\/)?[^/]*$/)[0]; // keeps the faq folder
 const translatedUrl = (code) =>
-  `https://${TRANSLATE_HOST}${sitePage()}?_x_tr_sl=en&_x_tr_tl=${code}&_x_tr_hl=${code}${location.hash}`;
+  `https://${TRANSLATE_HOST}${sitePage()}?_x_tr_sl=en&_x_tr_tl=${code}&_x_tr_hl=${code}${pageHash()}`;
 // A translated page is on another domain and cannot save the choice itself,
 // so from there the choice goes through the site
 const languageUrl = (code) =>
@@ -78,6 +80,7 @@ if (onTranslate && findLanguage(currentLang)?.rtl) document.documentElement.dir 
 // Follow the visitor's own choice. Never acts on the browser's language.
 (function followChoice() {
   if (location.hostname !== SITE_HOST) return; // local copy or translated page
+  if (location.hash.startsWith("#meeting=")) return; // a private meeting link stays on this site
 
   const fromTranslate = document.referrer.startsWith(`https://${TRANSLATE_HOST}/`);
   const params = new URLSearchParams(location.search);

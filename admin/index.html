@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Only this site's own files may run, and data may only go to Supabase.
+       If you use a custom Supabase domain, add it to connect-src.
+       "data:" pictures are for the QR code when setting up the second sign-in step. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; form-action 'none'; base-uri 'none'" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="google" content="notranslate" />
+  <title>Team dashboard | LazyBox</title>
+  <link rel="icon" href="../Assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+  <script src="theme.js"></script>
+  <script src="../config.js"></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin">
+  <!-- This page holds no data and no secrets. Everything is requested from Supabase after
+       sign-in, and the database itself refuses anyone who is not a listed administrator. -->
+  <svg width="0" height="0" class="admin__sprite" aria-hidden="true">
+    <defs>
+      <symbol id="lb-mark" viewBox="0 6 64 55"><g stroke-width="5" stroke-linejoin="round"><path class="lb-flap" d="M13 24 6.5 13.5H25.5L30 24ZM51 24 57.5 13.5H38.5L34 24Z"/><path class="lb-body" d="M12.5 28.5h39v25h-39z"/></g><path class="lb-eyes" d="M20.5 39.5c1.2 3.8 6.8 3.8 8 0M35.5 39.5c1.2 3.8 6.8 3.8 8 0"/></symbol>
+    </defs>
+  </svg>
+
+  <main id="signIn" class="signin" hidden>
+    <form class="signin__card" id="signInForm" novalidate>
+      <svg class="logo__mark" aria-hidden="true"><use href="#lb-mark"/></svg>
+      <h1>Team dashboard</h1>
+      <p id="signInNote">For LazyBox administrators.</p>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required />
+      </div>
+      <button class="btn btn--primary btn--block" type="submit">Sign in</button>
+      <p class="admin__message" id="signInMessage" role="alert"></p>
+      <p class="signin__back"><a href="../index.html">Back to the website</a></p>
+    </form>
+
+    <!-- Second sign-in step, for accounts that have set it up -->
+    <form class="signin__card" id="codeForm" novalidate hidden>
+      <svg class="logo__mark" aria-hidden="true"><use href="#lb-mark"/></svg>
+      <h1>Second step</h1>
+      <p>Enter the 6-digit code from your authenticator app.</p>
+      <div class="field">
+        <label for="code">Code</label>
+        <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required />
+      </div>
+      <button class="btn btn--primary btn--block" type="submit">Continue</button>
+      <p class="admin__message" id="codeMessage" role="alert"></p>
+      <p class="signin__back"><button type="button" class="linkish" id="codeBack">Use another account</button></p>
+    </form>
+
+    <!-- Opened by the password link that Supabase sends -->
+    <form class="signin__card" id="passwordForm" novalidate hidden>
+      <svg class="logo__mark" aria-hidden="true"><use href="#lb-mark"/></svg>
+      <h1>Choose a new password</h1>
+      <p>At least 12 characters. Use one you don&#39;t use anywhere else.</p>
+      <input id="recoveryEmail" type="email" autocomplete="username" readonly hidden />
+      <div class="field">
+        <label for="newPassword">New password</label>
+        <input id="newPassword" type="password" autocomplete="new-password" minlength="12" required />
+      </div>
+      <button class="btn btn--primary btn--block" type="submit">Save password</button>
+      <p class="admin__message" id="passwordMessage" role="alert"></p>
+    </form>
+  </main>
+
+  <div id="app" hidden>
+    <header class="admin__bar">
+      <a class="logo" href="../index.html" aria-label="LazyBox website"><svg class="logo__mark" aria-hidden="true"><use href="#lb-mark"/></svg><span>LazyBox</span></a>
+      <nav aria-label="Dashboard">
+        <a href="#overview">Overview</a>
+        <a href="#enquiries">Enquiries</a>
+        <a href="#conversations">Conversations</a>
+        <a href="#meetings">Meetings</a>
+        <a href="#promotions">Promotions</a>
+        <a href="#account" class="admin__phone">Account</a>
+      </nav>
+      <div class="admin__account">
+        <a href="#account" id="who" title="Your account: password and second sign-in step"></a>
+        <button type="button" class="btn btn--outline btn--sm" id="theme">Dark theme</button>
+        <button type="button" class="btn btn--outline btn--sm" id="signOut">Sign out</button>
+      </div>
+    </header>
+    <main class="admin__main" id="view" tabindex="-1"></main>
+  </div>
+  <noscript><p class="signin">The dashboard needs JavaScript.</p></noscript>
+</body>
+</html>

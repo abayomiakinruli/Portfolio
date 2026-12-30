@@ -3,98 +3,319 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pricing | Abayomi Akinruli</title>
-  <meta name="description" content="Compare website packages, monthly care plans and digital services from Abayomi Akinruli, priced in USD and GBP. Every project starts with a free call." />
-  <meta name="author" content="Abayomi Akinruli" />
+  <title>Pricing | LazyBox</title>
+  <meta name="description" content="LazyBox starting prices in naira, with dollar and pound conversions: website packages from ₦50,000, online stores, custom web applications and add-on services." />
+  <!-- Edit the shared parts in tools/partials/, then run: node tools/sync-pages.mjs -->
+  <!-- shared:head -->
+  <meta name="author" content="LazyBox" />
   <meta name="theme-color" content="#bcd8ff" />
-
-  <!-- SITE URL: these absolute URLs assume GitHub Pages at https://abayomiakinruli.github.io/Portfolio/
-       If you deploy somewhere else, search-and-replace that address here, in robots.txt and in sitemap.xml. -->
   <link rel="canonical" href="https://abayomiakinruli.github.io/Portfolio/pricing.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Abayomi Akinruli" />
-  <meta property="og:title" content="Pricing | Abayomi Akinruli" />
-  <meta property="og:description" content="Compare website packages, monthly care plans and digital services from Abayomi Akinruli, priced in USD and GBP. Every project starts with a free call." />
+  <meta property="og:site_name" content="LazyBox" />
+  <meta property="og:title" content="Pricing | LazyBox" />
+  <meta property="og:description" content="LazyBox starting prices in naira, with dollar and pound conversions: website packages from ₦50,000, online stores, custom web applications and add-on services." />
   <meta property="og:url" content="https://abayomiakinruli.github.io/Portfolio/pricing.html" />
   <meta property="og:image" content="https://abayomiakinruli.github.io/Portfolio/Assets/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Abayomi Akinruli: digital solutions built around your vision" />
+  <meta property="og:image:alt" content="LazyBox: good ideas deserve great digital execution" />
   <meta name="twitter:card" content="summary_large_image" />
-
+  <meta name="twitter:title" content="Pricing | LazyBox" />
+  <meta name="twitter:description" content="LazyBox starting prices in naira, with dollar and pound conversions: website packages from ₦50,000, online stores, custom web applications and add-on services." />
+  <meta name="twitter:image" content="https://abayomiakinruli.github.io/Portfolio/Assets/og-image.jpg" />
   <link rel="icon" href="Assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
+  <link rel="preload" href="Assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
-
-  <!-- Language list and the visitor's saved choice -->
+  <!-- Settings, then the language list and the visitor's saved choice -->
+  <script src="config.js"></script>
   <script src="lang.js"></script>
-
-  <!-- Mark JS as available and apply the saved theme before first paint -->
+  <!-- Mark JavaScript as available and apply the saved theme before first paint -->
   <script>
     document.documentElement.classList.add("js");
     try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
-
+  <!-- /shared:head -->
+  <!-- prices:offers -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Abayomi Akinruli",
-    "jobTitle": "Software Developer",
-    "image": "https://abayomiakinruli.github.io/Portfolio/Assets/abayomi.jpg",
-    "email": "mailto:abayomiakinruli@gmail.com",
-    "telephone": "+2348153978826",
-    "url": "https://abayomiakinruli.github.io/Portfolio/",
-    "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" },
-    "sameAs": ["https://github.com/abayomiakinruli", "https://www.linkedin.com/in/abayomi-akinruli-98a190213"]
+    "@type": "Service",
+    "name": "Website design and development",
+    "serviceType": "Web development",
+    "provider": {
+      "@type": "Organization",
+      "@id": "https://abayomiakinruli.github.io/Portfolio/#organization",
+      "name": "LazyBox",
+      "url": "https://abayomiakinruli.github.io/Portfolio/"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "LazyBox starting prices",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Landing Page",
+            "description": "One page for a launch, an offer or a new business."
+          },
+          "url": "https://abayomiakinruli.github.io/Portfolio/pricing.html",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 50000,
+            "priceCurrency": "NGN"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Business Website",
+            "description": "A complete site that explains what you do and how to reach you."
+          },
+          "url": "https://abayomiakinruli.github.io/Portfolio/pricing.html",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 120000,
+            "priceCurrency": "NGN"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Professional Website",
+            "description": "Everything in the Business Website, plus a customised design and a blog or CMS you can publish to."
+          },
+          "url": "https://abayomiakinruli.github.io/Portfolio/pricing.html",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 200000,
+            "priceCurrency": "NGN"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "E-commerce Website",
+            "description": "A complete online store, on Shopify or another platform, with everything needed to take orders."
+          },
+          "url": "https://abayomiakinruli.github.io/Portfolio/pricing.html",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 250000,
+            "priceCurrency": "NGN"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Custom Website / Web Application",
+            "description": "Software shaped around the way your organisation works."
+          },
+          "url": "https://abayomiakinruli.github.io/Portfolio/pricing.html",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 350000,
+            "priceCurrency": "NGN"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Website redesign"
+          },
+          "url": "https://abayomiakinruli.github.io/Portfolio/pricing.html",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 40000,
+            "priceCurrency": "NGN"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "WordPress installation and setup",
+            "description": "Installation and setup of a site you can edit yourself. Custom themes and plugins are quoted separately."
+          },
+          "url": "https://abayomiakinruli.github.io/Portfolio/pricing.html",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 35000,
+            "priceCurrency": "NGN"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Wix website"
+          },
+          "url": "https://abayomiakinruli.github.io/Portfolio/pricing.html",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 50000,
+            "priceCurrency": "NGN"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Shopify store setup",
+            "description": "Initial setup and basic customisation with an existing theme. A complete store is the E-commerce Website package."
+          },
+          "url": "https://abayomiakinruli.github.io/Portfolio/pricing.html",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 80000,
+            "priceCurrency": "NGN"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Website maintenance"
+          },
+          "url": "https://abayomiakinruli.github.io/Portfolio/pricing.html",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "minPrice": 15000,
+            "priceCurrency": "NGN",
+            "unitCode": "MON"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Basic SEO setup"
+          },
+          "url": "https://abayomiakinruli.github.io/Portfolio/pricing.html",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 25000,
+            "priceCurrency": "NGN"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Website speed optimisation"
+          },
+          "url": "https://abayomiakinruli.github.io/Portfolio/pricing.html",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 20000,
+            "priceCurrency": "NGN"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Website bug fixes"
+          },
+          "url": "https://abayomiakinruli.github.io/Portfolio/pricing.html",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 5000,
+            "priceCurrency": "NGN"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Domain and hosting setup",
+            "description": "Our work only. The domain and hosting are paid to the provider."
+          },
+          "url": "https://abayomiakinruli.github.io/Portfolio/pricing.html",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 10000,
+            "priceCurrency": "NGN"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Logo design"
+          },
+          "url": "https://abayomiakinruli.github.io/Portfolio/pricing.html",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 15000,
+            "priceCurrency": "NGN"
+          }
+        }
+      ]
+    }
   }
   </script>
+  <!-- /prices:offers -->
 </head>
 <body>
-  <!-- Icon sprite (24×24, stroke) -->
+  <!-- shared:header -->
+  <!-- Icons (24×24, stroke) and the LazyBox mark -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
       <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 9h8M8 13h5"/></symbol>
-      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
-      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
-      <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
       <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
-      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
-      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
-      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
-      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
       <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18a13.5 13.5 0 0 1 0-18Z"/></symbol>
       <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
       <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="lb-mark" viewBox="0 6 64 55"><g stroke-width="5" stroke-linejoin="round"><path class="lb-flap" d="M13 24 6.5 13.5H25.5L30 24ZM51 24 57.5 13.5H38.5L34 24Z"/><path class="lb-body" d="M12.5 28.5h39v25h-39z"/></g><path class="lb-eyes" d="M20.5 39.5c1.2 3.8 6.8 3.8 8 0M35.5 39.5c1.2 3.8 6.8 3.8 8 0"/></symbol>
     </defs>
   </svg>
 
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ============ NAV ============ -->
+  <!-- The running offer. script.js fills it in and shows it only while an offer runs. -->
+  <div class="offer-bar" data-offer hidden role="region" aria-label="Current offer">
+    <div class="container offer-bar__inner">
+      <b data-offer-title></b>
+      <span class="offer-bar__short"><span data-offer-percent class="notranslate" translate="no"></span> OFF</span>
+      <span class="offer-bar__message" data-offer-message></span>
+      <a href="pricing.html#compare">Explore discounted packages</a>
+    </div>
+  </div>
+
   <header class="nav" id="nav">
     <div class="container nav__inner">
-      <a href="index.html" class="logo" aria-label="Abayomi Akinruli, home">
-        <span class="logo__mark" aria-hidden="true">AA</span>
-        <span class="logo__text">Abayomi Akinruli</span>
+      <a href="index.html" class="logo" aria-label="LazyBox, home">
+        <svg class="logo__mark" aria-hidden="true"><use href="#lb-mark"/></svg>
+        <span class="logo__text notranslate" translate="no">LazyBox</span>
       </a>
 
       <nav class="nav__links" id="navLinks" aria-label="Main">
+        <a href="services.html">Services</a>
         <a href="projects.html">Projects</a>
+        <a href="platforms.html">Platforms</a>
         <a href="pricing.html" aria-current="page">Pricing</a>
         <a href="about.html">About</a>
-        <a href="#contact">Contact</a>
-        <a href="#contact" class="btn btn--primary nav__mobile-cta">Start a project</a>
+        <a href="contact.html">Contact</a>
+        <a href="book.html" class="btn btn--primary nav__mobile-cta">Book a Meeting</a>
       </nav>
 
       <div class="nav__actions">
         <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme">
-          <svg class="icon icon--sun"><use href="#i-sun"/></svg>
-          <svg class="icon icon--moon"><use href="#i-moon"/></svg>
+          <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
         </button>
         <!-- Language menu: script.js fills the list -->
         <div class="lang notranslate" translate="no">
@@ -103,415 +324,321 @@
           </button>
           <div class="lang__menu" id="langMenu" hidden></div>
         </div>
-        <a href="#contact" class="btn btn--primary btn--sm nav__cta">Start a project</a>
+        <a href="book.html" class="btn btn--primary btn--sm nav__cta">Book a Meeting</a>
         <button class="nav__toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </header>
-
+  <!-- /shared:header -->
 
   <main id="main">
-<section class="page-intro page-intro--pricing" id="pricing-full">
+    <section class="page-intro page-intro--pricing">
       <div class="container">
-        <span class="eyebrow eyebrow--rule reveal">Pricing</span>
-        <h1 class="reveal">Clear packages, transparent pricing<span class="accent">.</span></h1>
-        <p class="lead reveal">Start with a bundle or build your own scope. Every project begins with a free call and a written quote, so there are no surprises.</p>
-        <!-- Currency switch: script.js remembers the choice -->
-        <div class="currency reveal" role="group" aria-label="Currency">
-          <button type="button" class="currency__btn" data-currency="usd" aria-pressed="true">$ USD</button>
-          <button type="button" class="currency__btn" data-currency="gbp" aria-pressed="false">£ GBP</button>
+        <h1>Good work at a fair price</h1>
+        <p class="lead">These are starting prices. Your project may cost more if it needs more, and you get a written quote before any work begins.</p>
+        <!-- script.js converts the amounts and remembers the choice -->
+        <div class="currency-row">
+          <div class="currency" role="group" aria-label="Currency">
+            <button type="button" class="currency__btn" data-currency="ngn" aria-pressed="true">₦ NGN</button>
+            <button type="button" class="currency__btn" data-currency="usd" aria-pressed="false">$ USD</button>
+            <button type="button" class="currency__btn" data-currency="gbp" aria-pressed="false">£ GBP</button>
+          </div>
+        </div>
+        <!-- prices:promo -->
+        <aside class="promo" data-offer hidden aria-label="Current offer">
+          <p class="promo__badge"><b data-offer-percent class="notranslate" translate="no"></b> OFF</p>
+          <div class="promo__text">
+            <h2 data-offer-title></h2>
+            <p data-offer-message></p>
+            <p class="promo__terms"><span data-offer-ends></span> Their prices on this site already include the discount. Optional add-ons stay at their normal prices. For custom work it applies to the starting price, and your written quote sets the final amount.</p>
+          </div>
+          <a href="pricing.html#compare" class="btn btn--white">Explore discounted packages</a>
+        </aside>
+        <!-- /prices:promo -->
+      </div>
+    </section>
+
+    <!-- The amounts and lists below come from tools/pricing.json (node tools/sync-pages.mjs) -->
+    <section class="section" id="panel-pr-web" data-track="pricing_viewed" data-track-label="Packages">
+      <div class="container">
+        <div class="section__head">
+          <h2>Website packages</h2>
+          <p>Compare what you get, how long it takes and how many revisions are included.</p>
+        </div>
+        <!-- prices:compare -->
+        <div class="tier-switch" role="group" aria-label="Package to show">
+          <button type="button" data-tier="0" aria-pressed="false">Basic</button>
+          <button type="button" data-tier="1" aria-pressed="true">Standard</button>
+          <button type="button" data-tier="2" aria-pressed="false">Premium</button>
+        </div>
+        <table class="compare" id="compare" data-show="1">
+          <caption class="sr-only">Basic, Standard and Premium website packages compared</caption>
+          <thead>
+            <tr><td></td><th scope="col" data-col="0"><span class="compare__tier">Basic</span><span class="compare__name">Landing Page</span><span class="compare__price"><span class="money notranslate" translate="no" data-discount data-price="landing" data-ngn="50000">₦50,000</span></span><span class="compare__for">One page for a launch, an offer or a new business.</span></th><th scope="col" data-col="1"><span class="compare__tier">Standard</span><span class="compare__name">Business Website</span><span class="compare__price"><span class="money notranslate" translate="no" data-discount data-price="business" data-ngn="120000">₦120,000</span></span><span class="compare__for">A complete site that explains what you do and how to reach you.</span></th><th scope="col" data-col="2"><span class="compare__tier">Premium</span><span class="compare__name">Professional Website</span><span class="compare__price"><span class="money notranslate" translate="no" data-discount data-price="professional" data-ngn="200000">₦200,000</span></span><span class="compare__for">Everything in the Business Website, plus a customised design and a blog or CMS you can publish to.</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Pages</th><td data-col="0">1</td><td data-col="1">Up to 5</td><td data-col="2">Up to 10</td></tr>
+            <tr><th scope="row">Professionally designed</th><td data-col="0"><svg class="icon" role="img" aria-label="Included"><use href="#i-check"/></svg></td><td data-col="1"><svg class="icon" role="img" aria-label="Included"><use href="#i-check"/></svg></td><td data-col="2"><svg class="icon" role="img" aria-label="Included"><use href="#i-check"/></svg></td></tr>
+            <tr><th scope="row">Works on phones and tablets</th><td data-col="0"><svg class="icon" role="img" aria-label="Included"><use href="#i-check"/></svg></td><td data-col="1"><svg class="icon" role="img" aria-label="Included"><use href="#i-check"/></svg></td><td data-col="2"><svg class="icon" role="img" aria-label="Included"><use href="#i-check"/></svg></td></tr>
+            <tr><th scope="row">Basic SEO</th><td data-col="0"><svg class="icon" role="img" aria-label="Included"><use href="#i-check"/></svg></td><td data-col="1"><svg class="icon" role="img" aria-label="Included"><use href="#i-check"/></svg></td><td data-col="2"><svg class="icon" role="img" aria-label="Included"><use href="#i-check"/></svg></td></tr>
+            <tr><th scope="row">Contact</th><td data-col="0">Form or WhatsApp</td><td data-col="1">Form and WhatsApp</td><td data-col="2">Form and WhatsApp</td></tr>
+            <tr><th scope="row">Social media integration</th><td data-col="0"><span class="compare__no">Not included</span></td><td data-col="1"><svg class="icon" role="img" aria-label="Included"><use href="#i-check"/></svg></td><td data-col="2"><svg class="icon" role="img" aria-label="Included"><use href="#i-check"/></svg></td></tr>
+            <tr class="compare__group"><th scope="rowgroup">Only in Professional</th><td data-col="0"></td><td data-col="1"></td><td data-col="2"></td></tr>
+            <tr><th scope="row">Customised design</th><td data-col="0"><span class="compare__no">Not included</span></td><td data-col="1"><span class="compare__no">Not included</span></td><td data-col="2"><svg class="icon" role="img" aria-label="Included"><use href="#i-check"/></svg></td></tr>
+            <tr><th scope="row">Blog or CMS</th><td data-col="0"><span class="compare__no">Not included</span></td><td data-col="1"><span class="compare__no">Not included</span></td><td data-col="2"><svg class="icon" role="img" aria-label="Included"><use href="#i-check"/></svg></td></tr>
+            <tr><th scope="row">Advanced contact forms</th><td data-col="0"><span class="compare__no">Not included</span></td><td data-col="1"><span class="compare__no">Not included</span></td><td data-col="2"><svg class="icon" role="img" aria-label="Included"><use href="#i-check"/></svg></td></tr>
+            <tr><th scope="row">SEO optimisation</th><td data-col="0"><span class="compare__no">Not included</span></td><td data-col="1"><span class="compare__no">Not included</span></td><td data-col="2"><svg class="icon" role="img" aria-label="Included"><use href="#i-check"/></svg></td></tr>
+            <tr><th scope="row">Analytics</th><td data-col="0"><span class="compare__no">Not included</span></td><td data-col="1"><span class="compare__no">Not included</span></td><td data-col="2"><svg class="icon" role="img" aria-label="Included"><use href="#i-check"/></svg></td></tr>
+            <tr class="compare__group"><th scope="rowgroup">What to expect</th><td data-col="0"></td><td data-col="1"></td><td data-col="2"></td></tr>
+            <tr><th scope="row">Revisions</th><td data-col="0">2</td><td data-col="1">2</td><td data-col="2">3</td></tr>
+            <tr><th scope="row">Delivery</th><td data-col="0">24 hours</td><td data-col="1">2–3 days</td><td data-col="2">3–5 days</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td></td><td data-col="0"><a href="contact.html?service=Landing%20page&amp;about=Package%3A%20Landing%20Page&amp;items=landing" class="btn btn--outline btn--block" aria-label="Request the Landing Page package">Request this package</a></td><td data-col="1"><a href="contact.html?service=Business%20or%20corporate%20website&amp;about=Package%3A%20Business%20Website&amp;items=business" class="btn btn--primary btn--block" aria-label="Request the Business Website package">Request this package</a></td><td data-col="2"><a href="contact.html?service=Business%20or%20corporate%20website&amp;about=Package%3A%20Professional%20Website&amp;items=professional" class="btn btn--outline btn--block" aria-label="Request the Professional Website package">Request this package</a></td></tr>
+          </tfoot>
+        </table>
+        <!-- /prices:compare -->
+        <p class="fine">Delivery time starts once we have agreed your quote. Times are estimates, and the quote confirms the dates.</p>
+      </div>
+    </section>
+
+    <section class="section" id="larger">
+      <div class="container">
+        <div class="section__head">
+          <h2>Stores and custom builds</h2>
+          <p>Projects where the scope decides the price.</p>
+        </div>
+        <div class="two">
+          <!-- prices:larger -->
+          <article class="offer" id="package-ecommerce">
+            <h3>E-commerce Website</h3>
+            <p>A complete online store, on Shopify or another platform, with everything needed to take orders.</p>
+            <p class="offer__price"><small>From</small> <span class="money notranslate" translate="no" data-discount data-price="ecommerce" data-ngn="250000">₦250,000</span></p>
+            <ul class="ticks"><li>Online store setup</li><li>Product catalogue</li><li>Shopping cart and checkout</li><li>Payment gateway integration</li><li>Basic inventory management</li><li>Mobile optimisation</li></ul>
+            <dl class="offer__terms"><div><dt>Delivery</dt><dd>10 days</dd></div><div><dt>Revisions</dt><dd>3</dd></div></dl>
+            <a href="contact.html?service=E-commerce%20store&amp;about=Package%3A%20E-commerce%20Website&amp;items=ecommerce" class="btn btn--primary">Request a quote</a>
+          </article>
+          <article class="offer" id="package-custom">
+            <h3>Custom Website / Web Application</h3>
+            <p>Software shaped around the way your organisation works.</p>
+            <p class="offer__price"><small>From</small> <span class="money notranslate" translate="no" data-discount data-price="custom" data-ngn="350000">₦350,000</span></p>
+            <ul class="ticks"><li>User accounts and dashboards</li><li>Database integration</li><li>Custom functionality</li><li>API integrations</li><li>Admin management</li><li>Security and testing</li></ul>
+            <dl class="offer__terms"><div><dt>Delivery</dt><dd>Agreed in your quote</dd></div><div><dt>Revisions</dt><dd>Agreed in your quote</dd></div></dl>
+            <p class="offer__note">The final price depends on how complex the project is.</p>
+            <a href="contact.html?service=Custom%20web%20application&amp;about=Package%3A%20Custom%20Website%20%2F%20Web%20Application&amp;items=custom" class="btn btn--primary">Request a quote</a>
+          </article>
+          <!-- /prices:larger -->
         </div>
       </div>
     </section>
 
-<section class="section section--white">
+    <section class="section section--tint" id="panel-pr-extra" data-track="pricing_viewed" data-track-label="Estimate">
       <div class="container">
-        <h2 class="sr-only">Packages and prices</h2>
-        <div class="ftabs" data-tabs>
-          <div class="ftabs__list" role="tablist" aria-label="Pricing">
-            <button class="ftabs__tab" role="tab" id="tab-pr-bundles" aria-controls="panel-pr-bundles" aria-selected="true">Bundles</button>
-            <button class="ftabs__tab" role="tab" id="tab-pr-web" aria-controls="panel-pr-web" aria-selected="false" tabindex="-1">Website packages</button>
-            <button class="ftabs__tab" role="tab" id="tab-pr-care" aria-controls="panel-pr-care" aria-selected="false" tabindex="-1">Care plans</button>
-            <button class="ftabs__tab" role="tab" id="tab-pr-extra" aria-controls="panel-pr-extra" aria-selected="false" tabindex="-1">Additional services</button>
-          </div>
-
-          <div class="ftabs__panel" role="tabpanel" id="panel-pr-bundles" aria-labelledby="tab-pr-bundles">
-            <p class="ftabs__lead">Everything a business needs at each stage, in one package.</p>
-            <div class="price-grid">
-              <article class="price-card">
-                
-                <h3>Launch</h3>
-                <p class="price-card__for">New businesses</p>
-                <p class="price"><span class="cur-usd"><small>from</small> $2,300 <small>one-off</small></span><span class="cur-gbp"><small>from</small> £1,750 <small>one-off</small></span></p>
-                <ul class="dash"><li>Starter Website</li><li>Local SEO setup</li><li>Email platform setup</li><li>1 month Essential Care</li></ul>
-                <a href="#contact" class="btn btn--primary btn--block">Book a free call</a>
-              </article>
-              <article class="price-card price-card--featured">
-                <span class="price-card__badge">Most popular</span>
-                <h3>Grow</h3>
-                <p class="price-card__for">Businesses ready for leads</p>
-                <p class="price"><span class="cur-usd">$975<small>/mo</small></span><span class="cur-gbp">£749<small>/mo</small></span></p>
-                <ul class="dash"><li>Growth Care</li><li>SEO Starter</li><li>2 email campaigns per month</li><li>Monthly report</li></ul>
-                <a href="#contact" class="btn btn--primary btn--block">Book a free call</a>
-              </article>
-              <article class="price-card">
-                
-                <h3>Scale</h3>
-                <p class="price-card__for">Busy multi-location businesses</p>
-                <p class="price"><span class="cur-usd"><small>from</small> $2,200<small>/mo</small></span><span class="cur-gbp"><small>from</small> £1,695<small>/mo</small></span></p>
-                <ul class="dash"><li>Priority Care</li><li>SEO Growth</li><li>Ads management</li><li>AI chat agent</li><li>Monthly strategy call</li></ul>
-                <a href="#contact" class="btn btn--primary btn--block">Book a free call</a>
-              </article>
-            </div>
-          </div>
-
-          <div class="ftabs__panel" role="tabpanel" id="panel-pr-web" aria-labelledby="tab-pr-web" hidden>
-            <p class="ftabs__lead">One-off projects. Prices exclude domains and hosting.</p>
-            <div class="price-grid">
-              <article class="price-card">
-                
-                <h3>Landing Page</h3>
-                <p class="price-card__for">A single conversion-focused page for ads, launches and lead capture.</p>
-                <p class="price"><span class="cur-usd"><small>from</small> $600</span><span class="cur-gbp"><small>from</small> £450</span></p>
-                <ul class="dash"><li>1 page</li><li>Conversion-focused copy layout</li><li>Form or booking integration</li><li>Mobile optimised</li><li>Basic SEO and analytics</li></ul>
-                
-              </article>
-              <article class="price-card">
-                
-                <h3>Starter Website</h3>
-                <p class="price-card__for">A clean, credible site for a new or small business.</p>
-                <p class="price"><span class="cur-usd"><small>from</small> $1,600</span><span class="cur-gbp"><small>from</small> £1,200</span></p>
-                <ul class="dash"><li>Up to 5 pages</li><li>Wix Studio or WordPress</li><li>Contact form</li><li>Google Business Profile link</li><li>Basic SEO</li><li>2 revision rounds</li><li>14 days post-launch support</li></ul>
-                
-              </article>
-              <article class="price-card price-card--featured">
-                <span class="price-card__badge">Popular</span>
-                <h3>Business Website</h3>
-                <p class="price-card__for">A complete site with CMS, SEO and analytics for growing businesses.</p>
-                <p class="price"><span class="cur-usd"><small>from</small> $3,200</span><span class="cur-gbp"><small>from</small> £2,400</span></p>
-                <ul class="dash"><li>Up to 12 pages</li><li>CMS blog or portfolio</li><li>On-page SEO for every page</li><li>Email signup connected</li><li>GA4 and Search Console</li><li>3 revisions</li><li>30 days support</li></ul>
-                
-              </article>
-              <article class="price-card">
-                
-                <h3>CMS / Custom Build</h3>
-                <p class="price-card__for">Dynamic collections, member areas and custom features.</p>
-                <p class="price"><span class="cur-usd"><small>from</small> $4,500</span><span class="cur-gbp"><small>from</small> £3,500</span></p>
-                <ul class="dash"><li>Dynamic collections</li><li>Member areas or custom features</li><li>Wix Velo, Webflow CMS or custom code</li><li>Listings, team, products or deals</li></ul>
-                
-              </article>
-              <article class="price-card">
-                
-                <h3>E-commerce Store</h3>
-                <p class="price-card__for">A store ready to take payments and fulfil orders.</p>
-                <p class="price"><span class="cur-usd"><small>from</small> $3,700</span><span class="cur-gbp"><small>from</small> £2,800</span></p>
-                <ul class="dash"><li>Shopify, Wix Stores or WooCommerce</li><li>Up to 50 products loaded</li><li>Payments, shipping and tax</li><li>Order email automations</li></ul>
-                
-              </article>
-              <article class="price-card">
-                
-                <h3>Redesign / Migration</h3>
-                <p class="price-card__for">Move or rebuild an existing site without losing search visibility.</p>
-                <p class="price"><span class="cur-usd"><small>from</small> $2,000</span><span class="cur-gbp"><small>from</small> £1,500</span></p>
-                <ul class="dash"><li>Move or rebuild an existing site</li><li>SEO preserved with 301 redirects</li><li>Refreshed design</li><li>Content and media migration</li></ul>
-                
-              </article>
-            </div>
-          </div>
-
-          <div class="ftabs__panel" role="tabpanel" id="panel-pr-care" aria-labelledby="tab-pr-care" hidden>
-            <p class="ftabs__lead">No lock-in. 30 days' notice. Unused hours do not roll over.</p>
-            <div class="price-grid">
-              <article class="price-card">
-                
-                <h3>Essential Care</h3>
-                <p class="price-card__for">The basics, handled.</p>
-                <p class="price"><span class="cur-usd">$99<small>/mo</small></span><span class="cur-gbp">£79<small>/mo</small></span></p>
-                <ul class="dash"><li>Updates and backups</li><li>Uptime and security monitoring</li><li>Monthly link and form check</li><li>1 hour of edits</li><li>Short monthly report</li></ul>
-                
-              </article>
-              <article class="price-card">
-                
-                <h3>Growth Care</h3>
-                <p class="price-card__for">Proactive care with room to improve.</p>
-                <p class="price"><span class="cur-usd">$229<small>/mo</small></span><span class="cur-gbp">£179<small>/mo</small></span></p>
-                <ul class="dash"><li>Everything in Essential</li><li>Weekly checks</li><li>3 hours of edits</li><li>Speed and SEO health monitoring</li><li>Monthly report with recommendations</li></ul>
-                
-              </article>
-              <article class="price-card">
-                
-                <h3>Priority Care</h3>
-                <p class="price-card__for">Priority support for busy businesses.</p>
-                <p class="price"><span class="cur-usd">$429<small>/mo</small></span><span class="cur-gbp">£329<small>/mo</small></span></p>
-                <ul class="dash"><li>Everything in Growth</li><li>6 hours of edits</li><li>Same-day priority support</li><li>Quarterly strategy call</li><li>Cookie and GDPR check</li></ul>
-                
-              </article>
-            </div>
-          </div>
-
-          <div class="ftabs__panel" role="tabpanel" id="panel-pr-extra" aria-labelledby="tab-pr-extra" hidden>
-            <p class="ftabs__lead">Third-party costs are billed separately.</p>
-            <div class="svc-list price-groups">
-              <details class="svc price-group" open>
-                <summary>SEO &amp; AI visibility<svg class="icon"><use href="#i-plus"/></svg></summary>
-                <p class="price-note">Minimum 3 months for monthly SEO. Results take time.</p>
-                <table class="price-table">
-                  <thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead>
-                  <tbody>
-                    <tr><td>SEO audit + action plan (one-off)</td><td><span class="cur-usd">$390</span><span class="cur-gbp">£295</span></td></tr>
-                    <tr><td>Local SEO setup (Google Business Profile, citations, schema)</td><td><span class="cur-usd">$450</span><span class="cur-gbp">£350</span></td></tr>
-                    <tr><td>SEO Starter (monthly)</td><td><span class="cur-usd">$500/mo</span><span class="cur-gbp">£395/mo</span></td></tr>
-                    <tr><td>SEO Growth (monthly)</td><td><span class="cur-usd">$1,000/mo</span><span class="cur-gbp">£795/mo</span></td></tr>
-                    <tr><td>AI search visibility (GEO) add-on</td><td><span class="cur-usd">$225/mo</span><span class="cur-gbp">£175/mo</span></td></tr>
-                  </tbody>
-                </table>
-              </details>
-              <details class="svc price-group">
-                <summary>Paid ads<svg class="icon"><use href="#i-plus"/></svg></summary>
-                <p class="price-note">Ad spend is paid by the client directly to Google or Meta.</p>
-                <table class="price-table">
-                  <thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead>
-                  <tbody>
-                    <tr><td>Account setup + conversion tracking + first campaign</td><td><span class="cur-usd">$600 per platform</span><span class="cur-gbp">£450 per platform</span></td></tr>
-                    <tr><td>Monthly management (spend up to £3k / $4k)</td><td><span class="cur-usd">$450/mo</span><span class="cur-gbp">£350/mo</span></td></tr>
-                    <tr><td>Monthly management (above that)</td><td><span class="cur-usd">12% of ad spend</span><span class="cur-gbp">12% of ad spend</span></td></tr>
-                  </tbody>
-                </table>
-              </details>
-              <details class="svc price-group">
-                <summary>Email marketing<svg class="icon"><use href="#i-plus"/></svg></summary>
-                
-                <table class="price-table">
-                  <thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead>
-                  <tbody>
-                    <tr><td>Platform setup or migration</td><td><span class="cur-usd">$500</span><span class="cur-gbp">£395</span></td></tr>
-                    <tr><td>Automation flow</td><td><span class="cur-usd">$225 per flow</span><span class="cur-gbp">£175 per flow</span></td></tr>
-                    <tr><td>Monthly campaigns — 2 emails/month</td><td><span class="cur-usd">$325/mo</span><span class="cur-gbp">£250/mo</span></td></tr>
-                    <tr><td>Monthly campaigns — 4 emails/month</td><td><span class="cur-usd">$550/mo</span><span class="cur-gbp">£425/mo</span></td></tr>
-                  </tbody>
-                </table>
-              </details>
-              <details class="svc price-group">
-                <summary>AI, automation &amp; integrations<svg class="icon"><use href="#i-plus"/></svg></summary>
-                
-                <table class="price-table">
-                  <thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead>
-                  <tbody>
-                    <tr><td>Website AI chat agent — setup</td><td><span class="cur-usd">$650</span><span class="cur-gbp">£495</span></td></tr>
-                    <tr><td>Website AI chat agent — management</td><td><span class="cur-usd">$99/mo</span><span class="cur-gbp">£75/mo</span></td></tr>
-                    <tr><td>AI voice receptionist — setup</td><td><span class="cur-usd">$1,200</span><span class="cur-gbp">£895</span></td></tr>
-                    <tr><td>AI voice receptionist — management</td><td><span class="cur-usd">from $250/mo</span><span class="cur-gbp">from £195/mo</span></td></tr>
-                    <tr><td>WhatsApp / omnichannel inbox setup</td><td><span class="cur-usd">$600</span><span class="cur-gbp">£450</span></td></tr>
-                    <tr><td>CRM setup</td><td><span class="cur-usd">from $850</span><span class="cur-gbp">from £650</span></td></tr>
-                    <tr><td>Workflow automation</td><td><span class="cur-usd">from $250 per workflow</span><span class="cur-gbp">from £195 per workflow</span></td></tr>
-                    <tr><td>Custom API integration</td><td><span class="cur-usd">from $1,600</span><span class="cur-gbp">from £1,200</span></td></tr>
-                  </tbody>
-                </table>
-              </details>
-              <details class="svc price-group">
-                <summary>Business operations &amp; support<svg class="icon"><use href="#i-plus"/></svg></summary>
-                
-                <table class="price-table">
-                  <thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead>
-                  <tbody>
-                    <tr><td>Fractional tech/ops manager — 20 hrs/month</td><td><span class="cur-usd">$850/mo</span><span class="cur-gbp">£650/mo</span></td></tr>
-                    <tr><td>Fractional tech/ops manager — 40 hrs/month</td><td><span class="cur-usd">$1,550/mo</span><span class="cur-gbp">£1,200/mo</span></td></tr>
-                    <tr><td>Outsourced customer service</td><td><span class="cur-usd">from $600/mo</span><span class="cur-gbp">from £450/mo</span></td></tr>
-                    <tr><td>Amazon Seller Central management</td><td><span class="cur-usd">from $600/mo</span><span class="cur-gbp">from £450/mo</span></td></tr>
-                    <tr><td>Amazon listing optimisation</td><td><span class="cur-usd">$110 per listing</span><span class="cur-gbp">£85 per listing</span></td></tr>
-                    <tr><td>Brand Registry + A+ Content + Storefront</td><td><span class="cur-usd">from $650</span><span class="cur-gbp">from £495</span></td></tr>
-                    <tr><td>Ad-hoc tech help</td><td><span class="cur-usd">$55/hr</span><span class="cur-gbp">£40/hr</span></td></tr>
-                  </tbody>
-                </table>
-              </details>
-              <details class="svc price-group">
-                <summary>Content, video &amp; audio<svg class="icon"><use href="#i-plus"/></svg></summary>
-                
-                <table class="price-table">
-                  <thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead>
-                  <tbody>
-                    <tr><td>Short-form video edit</td><td><span class="cur-usd">$45 each</span><span class="cur-gbp">£35 each</span></td></tr>
-                    <tr><td>Reels pack — 8 videos/month</td><td><span class="cur-usd">$310/mo</span><span class="cur-gbp">£240/mo</span></td></tr>
-                    <tr><td>Long-form / YouTube edit</td><td><span class="cur-usd">from $160</span><span class="cur-gbp">from £120</span></td></tr>
-                    <tr><td>Podcast episode edit</td><td><span class="cur-usd">from $80</span><span class="cur-gbp">from £60</span></td></tr>
-                    <tr><td>Meditation / ambient audio track</td><td><span class="cur-usd">from $125</span><span class="cur-gbp">from £95</span></td></tr>
-                    <tr><td>Social media management</td><td><span class="cur-usd">from $500/mo</span><span class="cur-gbp">from £395/mo</span></td></tr>
-                  </tbody>
-                </table>
-              </details>
-              <details class="svc price-group">
-                <summary>Engineering, AI &amp; fintech<svg class="icon"><use href="#i-plus"/></svg></summary>
-                <p class="price-note">Indicative 'from' prices. Third-party costs such as cloud, APIs and AI usage are excluded.</p>
-                <table class="price-table">
-                  <thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead>
-                  <tbody>
-                    <tr><td>Custom web app / dashboard</td><td><span class="cur-usd">from $4,500</span><span class="cur-gbp">from £3,500</span></td></tr>
-                    <tr><td>Backend &amp; API development</td><td><span class="cur-usd">from $1,600</span><span class="cur-gbp">from £1,200</span></td></tr>
-                    <tr><td>Data migration &amp; cleanup</td><td><span class="cur-usd">from $800</span><span class="cur-gbp">from £600</span></td></tr>
-                    <tr><td>Custom AI agent — setup</td><td><span class="cur-usd">from $1,200</span><span class="cur-gbp">from £895</span></td></tr>
-                    <tr><td>Error monitoring &amp; auto-fix agent</td><td><span class="cur-usd">from $650</span><span class="cur-gbp">from £495</span></td></tr>
-                    <tr><td>Entity resolution &amp; dedupe</td><td><span class="cur-usd">from $850</span><span class="cur-gbp">from £650</span></td></tr>
-                    <tr><td>Payment flows, wallets &amp; reconciliation</td><td><span class="cur-usd">from $2,000</span><span class="cur-gbp">from £1,500</span></td></tr>
-                    <tr><td>Performance &amp; reliability audit</td><td><span class="cur-usd">$390</span><span class="cur-gbp">£295</span></td></tr>
-                    <tr><td>Code review &amp; technical due diligence</td><td><span class="cur-usd">from $390</span><span class="cur-gbp">from £295</span></td></tr>
-                    <tr><td>Linux / server / deployment setup</td><td><span class="cur-usd">from $600</span><span class="cur-gbp">from £450</span></td></tr>
-                  </tbody>
-                </table>
-              </details>
-            </div>
-          </div>
+        <div class="section__head">
+          <h2>Estimate your project</h2>
+          <p>Pick a starting point and tick anything you want to add.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-<section class="cpage" id="contact">
-      <div class="container cpage__grid">
-        <!-- Left: invitation, direct contact, what happens next -->
-        <div class="cpage__intro">
-          <span class="eyebrow reveal">Let's work together</span>
-          <h2 class="cpage__title reveal">Your next build starts with a <em class="serif">conversation.</em></h2>
-          <p class="cpage__lead reveal">You don't need a perfect brief. Tell me about your business, what you want to build and where you want it to go, and we'll shape the rest together.</p>
-
-          <!-- Same layout and icons as the footer's contact list -->
-          <ul class="cpage__links reveal">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:abayomiakinruli@gmail.com">abayomiakinruli@gmail.com</a></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+2348153978826">+234 815 397 8826</a></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><a href="https://wa.me/2348153978826" target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><a href="https://github.com/abayomiakinruli" target="_blank" rel="noopener">GitHub</a></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg><a href="https://www.linkedin.com/in/abayomi-akinruli-98a190213" target="_blank" rel="noopener">LinkedIn</a></li>
-          </ul>
-
-          <div class="cpage__next reveal">
-            <h3 class="cpage__next-title">What happens next?</h3>
-            <p>I'll read your message and reply with questions, a suggested approach and a scoped quote. You'll know the plan, timeline and cost before any work starts.</p>
-          </div>
-        </div>
-
-        <!-- Right: project brief form. No backend on GitHub Pages:
-             submitting opens the visitor's email app with the brief pre-filled. -->
-        <form class="brief reveal" id="inquiryForm" novalidate>
-          <div class="field-row">
+        <!-- js/estimate.js adds up the choices -->
+        <div class="estimate" id="estimate">
+          <!-- prices:estimate -->
+          <div class="estimate__choices">
             <div class="field">
-              <label for="f-name">Your name <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Ada Okafor" aria-describedby="e-name" />
-              <p class="field__error" id="e-name"></p>
-            </div>
-            <div class="field">
-              <label for="f-email">Email address <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150" placeholder="ada@yourbusiness.com" aria-describedby="e-email" />
-              <p class="field__error" id="e-email"></p>
-            </div>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="f-company">Company <span class="optional">optional</span></label>
-              <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="120" placeholder="Your business name" />
-            </div>
-            <div class="field">
-              <label for="f-type">What do you need?</label>
-              <select id="f-type" name="type">
-                <option selected>Not sure yet</option>
-                <option>Website development</option>
-                <option>E-commerce</option>
-                <option>Telegram bot</option>
-                <option>Crypto automation</option>
-                <option>Mobile application</option>
-                <option>Canva design</option>
-                <option>API integration</option>
-                <option>Maintenance &amp; improvements</option>
-                <option>Something else</option>
+              <label for="est-base">What do you need?</label>
+              <select id="est-base">
+                <optgroup label="Website packages">
+                  <option value="landing" data-discount data-ngn="50000" data-service="Landing page">Landing Page</option>
+                  <option value="business" data-discount data-ngn="120000" data-service="Business or corporate website" selected>Business Website</option>
+                  <option value="professional" data-discount data-ngn="200000" data-service="Business or corporate website">Professional Website</option>
+                  <option value="ecommerce" data-discount data-ngn="250000" data-service="E-commerce store">E-commerce Website</option>
+                  <option value="custom" data-discount data-ngn="350000" data-service="Custom web application">Custom Website / Web Application</option>
+                </optgroup>
+                <optgroup label="Setup and redesign">
+                  <option value="redesign" data-discount data-ngn="40000" data-service="Website redesign">Website redesign</option>
+                  <option value="wordpress" data-discount data-ngn="35000" data-service="WordPress website" data-note="Installation and setup of a site you can edit yourself. Custom themes and plugins are quoted separately.">WordPress installation and setup</option>
+                  <option value="wix" data-discount data-ngn="50000" data-service="Wix website">Wix website</option>
+                  <option value="shopify" data-discount data-ngn="80000" data-service="Shopify store" data-note="Initial setup and basic customisation with an existing theme. A complete store is the E-commerce Website package.">Shopify store setup</option>
+                </optgroup>
+                <option value="" data-ngn="0">Only the services below</option>
               </select>
             </div>
+            <fieldset class="extras">
+              <legend>Optional add-ons</legend>
+              <label class="extra"><input type="checkbox" value="maintenance" data-ngn="15000" data-monthly /><span class="extra__name">Website maintenance<small hidden></small></span><span class="extra__price">From <span class="money notranslate" translate="no" data-price="maintenance" data-ngn="15000">₦15,000</span>/month</span></label>
+              <label class="extra"><input type="checkbox" value="seo" data-ngn="25000" data-included="landing business professional" /><span class="extra__name">Basic SEO setup<small hidden></small></span><span class="extra__price">From <span class="money notranslate" translate="no" data-price="seo" data-ngn="25000">₦25,000</span></span></label>
+              <label class="extra"><input type="checkbox" value="speed" data-ngn="20000" /><span class="extra__name">Website speed optimisation<small hidden></small></span><span class="extra__price">From <span class="money notranslate" translate="no" data-price="speed" data-ngn="20000">₦20,000</span></span></label>
+              <label class="extra"><input type="checkbox" value="bugs" data-ngn="5000" /><span class="extra__name">Website bug fixes<small hidden></small></span><span class="extra__price">From <span class="money notranslate" translate="no" data-price="bugs" data-ngn="5000">₦5,000</span></span></label>
+              <label class="extra"><input type="checkbox" value="domain" data-ngn="10000" /><span class="extra__name">Domain and hosting setup<small>Our work only. The domain and hosting are paid to the provider.</small></span><span class="extra__price">From <span class="money notranslate" translate="no" data-price="domain" data-ngn="10000">₦10,000</span></span></label>
+              <label class="extra"><input type="checkbox" value="logo" data-ngn="15000" /><span class="extra__name">Logo design<small hidden></small></span><span class="extra__price">From <span class="money notranslate" translate="no" data-price="logo" data-ngn="15000">₦15,000</span></span></label>
+            </fieldset>
           </div>
-          <div class="field">
-            <label for="f-budget">Approximate budget</label>
-            <select id="f-budget" name="budget">
-              <option selected>Let's discuss</option>
-              <option>Under $500</option>
-              <option>$500 – $1,500</option>
-              <option>$1,500 – $3,000</option>
-              <option>Above $3,000</option>
-            </select>
+          <!-- /prices:estimate -->
+          <div class="estimate__sum">
+            <h3>Your estimate</h3>
+            <ul id="estItems"></ul>
+            <div role="status">
+              <p class="estimate__total"><small>From</small> <span id="estTotal" class="notranslate" translate="no"></span></p>
+              <p class="estimate__month" id="estMonth" hidden></p>
+              <p class="estimate__saved" id="estSaved" hidden></p>
+            </div>
+            <p class="estimate__note" id="estNote">A starting estimate, not a quote.</p>
+            <a class="btn btn--primary btn--block" id="estLink" href="contact.html">Request a quote</a>
+            <a class="btn btn--outline btn--block" href="book.html">Discuss it in a free meeting</a>
+            <noscript><p class="estimate__note">Turn on JavaScript to add up an estimate.</p></noscript>
           </div>
-          <div class="field">
-            <label for="f-desc">A little about the project <span class="req" aria-hidden="true">*</span></label>
-            <textarea id="f-desc" name="description" rows="5" required minlength="20" maxlength="3000" aria-describedby="e-desc" placeholder="What does your business do, and what would you like the website, bot or product to help with?"></textarea>
-            <p class="field__error" id="e-desc"></p>
-          </div>
-          <p class="brief__note">This prepares a brief in your email app. Nothing is sent or stored on this website.</p>
-          <button type="submit" class="btn btn--primary btn--lg">Prepare my project brief</button>
-          <div class="form__status" id="formStatus" role="status" aria-live="polite"></div>
-        </form>
+        </div>
       </div>
     </section>
+
+    <section class="section" id="setup">
+      <div class="container split">
+        <div class="split__head">
+          <h2>Setup and redesign</h2>
+          <p>For a platform you have chosen, or a website you already have.</p>
+        </div>
+        <div>
+          <!-- prices:setup -->
+          <ul class="rates">
+            <li><span>Website redesign</span><span>From <span class="money notranslate" translate="no" data-discount data-price="redesign" data-ngn="40000">₦40,000</span></span></li>
+            <li><span>WordPress installation and setup<small>Installation and setup of a site you can edit yourself. Custom themes and plugins are quoted separately.</small></span><span>From <span class="money notranslate" translate="no" data-discount data-price="wordpress" data-ngn="35000">₦35,000</span></span></li>
+            <li><span>Wix website</span><span>From <span class="money notranslate" translate="no" data-discount data-price="wix" data-ngn="50000">₦50,000</span></span></li>
+            <li><span>Shopify store setup<small>Initial setup and basic customisation with an existing theme. A complete store is the E-commerce Website package.</small></span><span>From <span class="money notranslate" translate="no" data-discount data-price="shopify" data-ngn="80000">₦80,000</span></span></li>
+          </ul>
+          <!-- /prices:setup -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="shopify">
+      <div class="container">
+        <div class="section__head">
+          <h2>Shopify setup or a complete store?</h2>
+          <p>Two different services. Choose setup if you will finish the store yourself, and the e-commerce package if you want it ready to sell.</p>
+        </div>
+        <div class="two">
+          <!-- prices:shopify -->
+          <article class="offer" id="shopify-setup">
+            <h3>Shopify store setup</h3>
+            <p>For a store you will fill and run yourself, on an existing theme.</p>
+            <p class="offer__price"><small>From</small> <span class="money notranslate" translate="no" data-discount data-price="shopify" data-ngn="80000">₦80,000</span></p>
+            <ul class="ticks"><li>Initial Shopify account setup</li><li>Store settings configuration</li><li>Existing theme installation and configuration</li><li>Basic store customisation</li><li>Essential setup guidance</li></ul>
+            <div class="offer__extra"><h4>Quoted separately</h4><ul><li>Custom theme development</li><li>Premium theme purchases</li><li>Paid applications</li><li>Extensive product uploads</li><li>Complex custom functionality</li></ul></div>
+            <a href="contact.html?service=Shopify%20store&amp;about=Package%3A%20Shopify%20store%20setup&amp;items=shopify" class="btn btn--outline">Ask for Shopify setup</a>
+          </article>
+          <article class="offer">
+            <h3>E-commerce Website</h3>
+            <p>A complete online store, on Shopify or another platform, with everything needed to take orders.</p>
+            <p class="offer__price"><small>From</small> <span class="money notranslate" translate="no" data-discount data-price="ecommerce" data-ngn="250000">₦250,000</span></p>
+            <ul class="ticks"><li>Online store setup</li><li>Product catalogue</li><li>Shopping cart and checkout</li><li>Payment gateway integration</li><li>Basic inventory management</li><li>Mobile optimisation</li></ul>
+            <a href="contact.html?service=E-commerce%20store&amp;about=Package%3A%20E-commerce%20Website&amp;items=ecommerce" class="btn btn--primary">Ask for a complete store</a>
+          </article>
+          <!-- /prices:shopify -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="excluded">
+      <div class="container split">
+        <div class="split__head">
+          <h2>What the prices don&#39;t include</h2>
+          <p>Costs charged by other companies are separate. We tell you what they are, and you agree to them, before you pay for anything.</p>
+        </div>
+        <div>
+          <!-- prices:excluded -->
+          <ul class="excluded">
+            <li><b>Domain registration</b><span>The yearly fee for your web address.</span></li>
+            <li><b>Hosting subscriptions</b><span>The monthly or yearly cost of keeping the site online.</span></li>
+            <li><b>Platform subscriptions</b><span>Plans from Shopify, Wix, Webflow and similar services.</span></li>
+            <li><b>Premium plugins and themes</b><span>Paid licences, if your project needs any.</span></li>
+            <li><b>Payment provider charges</b><span>Fees that the provider takes from each sale.</span></li>
+            <li><b>Work outside the package</b><span>Extra pages, features or revisions. We quote them before starting.</span></li>
+          </ul>
+          <!-- /prices:excluded -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Older links to pricing.html#contact arrive here -->
+    <div id="contact"></div>
   </main>
 
-  <!-- ============ FOOTER ============ -->
+  <!-- ============ CLOSING CALL TO ACTION ============ -->
+  <!-- shared:cta -->
+  <section class="cta-wrap" aria-labelledby="ctaTitle">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-card__copy">
+          <h2 id="ctaTitle">Have something you want built?</h2>
+          <p>Tell our team what you need. It starts with a free meeting and a written quote.</p>
+          <div class="cta-card__actions">
+            <a href="contact.html" class="btn btn--white">Start a project<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="book.html" class="btn btn--line">Book a meeting</a>
+          </div>
+        </div>
+        <svg class="cta-card__box" aria-hidden="true"><use href="#lb-mark"/></svg>
+      </div>
+    </div>
+  </section>
+  <!-- /shared:cta -->
+
+  <!-- shared:footer -->
   <footer class="footer">
     <div class="footer__dark">
-      <nav class="container footer__grid" aria-label="Footer">
-        <div>
-          <h2 class="footer__title">Services</h2>
-          <ul>
-            <li><a href="index.html#websites">Business websites</a></li>
-            <li><a href="index.html#stores">Online stores</a></li>
-            <li><a href="index.html#bots">Telegram bots</a></li>
-            <li><a href="index.html#automation">API and automation</a></li>
-            <li><a href="index.html#design">Design and support</a></li>
-          </ul>
+      <div class="container footer__top">
+        <div class="footer__brand">
+          <a href="index.html" class="logo logo--light" aria-label="LazyBox, home">
+            <svg class="logo__mark" aria-hidden="true"><use href="#lb-mark"/></svg>
+            <span class="logo__text notranslate" translate="no">LazyBox</span>
+          </a>
+          <p>A community of digital professionals working together to deliver websites, online stores and technical solutions.</p>
+          <a class="footer__platforms" href="platforms.html">Platforms We Work With<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <div>
-          <h2 class="footer__title">Pricing</h2>
-          <ul>
-            <li><a href="#panel-pr-bundles">Bundles</a></li>
-            <li><a href="#panel-pr-web">Website packages</a></li>
-            <li><a href="#panel-pr-care">Care plans</a></li>
-            <li><a href="#panel-pr-extra">Additional services</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="footer__title">Explore</h2>
-          <ul>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="index.html#process">Process</a></li>
-            <li><a href="faq/index.html">FAQ</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer__contact">
-          <h2 class="footer__title">Get in touch</h2>
-          <ul>
-            <li><a href="mailto:abayomiakinruli@gmail.com">abayomiakinruli@<wbr>gmail.com</a></li>
-            <li><a href="tel:+2348153978826">+234 815 397 8826</a></li>
-            <li><a href="https://wa.me/2348153978826" target="_blank" rel="noopener">WhatsApp</a></li>
-          </ul>
-        </div>
-      </nav>
-      <div class="container footer__row">
-        <p>Available for remote projects worldwide</p>
-        <a href="#contact">Start a project<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <nav class="footer__grid" aria-label="Footer">
+          <div>
+            <h2 class="footer__title">Services</h2>
+            <ul>
+              <li><a href="services.html#websites">New websites</a></li>
+              <li><a href="services.html#stores">Online stores</a></li>
+              <li><a href="services.html#improve">Redesign and care</a></li>
+              <li><a href="services.html#more">More services</a></li>
+              <li><a href="pricing.html">Pricing</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer__title">Explore</h2>
+            <ul>
+              <li><a href="projects.html">Projects</a></li>
+              <li><a href="about.html">About the community</a></li>
+              <li><a href="faq/index.html">FAQ</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="book.html">Book a meeting</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer__title">Legal</h2>
+            <ul>
+              <li><a href="privacy.html">Privacy policy</a></li>
+              <li><a href="terms.html">Terms of service</a></li>
+              <li><a href="admin/index.html" rel="nofollow">Team sign-in</a></li>
+            </ul>
+          </div>
+        </nav>
       </div>
-      <!-- The light strip below curves up around the monogram -->
+      <!-- The light strip below curves up around the mark -->
       <svg class="footer__curve" viewBox="0 0 224 58" aria-hidden="true"><path d="M0 58C52 58 56 0 112 0s60 58 112 58Z"/></svg>
     </div>
     <div class="container footer__base">
-      <a href="#top" class="footer__badge" aria-label="Back to top">AA</a>
-      <p>© <span id="year">2026</span> Abayomi Akinruli</p>
-      <ul class="footer__social">
-        <li><a href="https://github.com/abayomiakinruli" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
-        <li><a href="https://www.linkedin.com/in/abayomi-akinruli-98a190213" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
-        <li><a href="https://wa.me/2348153978826" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></a></li>
-        <li><a href="mailto:abayomiakinruli@gmail.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
-      </ul>
+      <a href="#main" class="footer__badge" aria-label="Back to top"><svg aria-hidden="true"><use href="#lb-mark"/></svg></a>
+      <p>© <span id="year">2026</span> LazyBox</p>
+      <p>Working with clients worldwide</p>
     </div>
   </footer>
 
-
-
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/estimate.js" defer></script>
+  <script src="js/chat.js" defer></script>
+  <!-- /shared:footer -->
 </body>
 </html>
