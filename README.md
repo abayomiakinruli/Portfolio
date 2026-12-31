@@ -204,7 +204,8 @@ Enquiries never send an automatic email, with or without Resend.
 supabase secrets set ANTHROPIC_API_KEY=<your key>
 ```
 
-3. Ask the assistant a question on the published site.
+3. Set `assistant` to `true` in `config.js` and publish the site.
+4. Ask the assistant a question on the published site.
 
 Good to know:
 

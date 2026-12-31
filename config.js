@@ -13,8 +13,12 @@ window.LAZYBOX = {
 
   // Supabase > Project Settings > API. While these are empty the website works,
   // but the enquiry form, the assistant, visitor statistics and the dashboard are off.
-  supabaseUrl: "", // e.g. "https://abcdefgh.supabase.co"
-  supabaseKey: "", // the PUBLISHABLE key: "sb_publishable_…". Never the secret key.
+  supabaseUrl: "https://parvparmnnzkmugrjswq.supabase.co",
+  supabaseKey: "sb_publishable_VuVXPcU2OU8vM5Hx_ahYzQ_5hqBbkRO", // the PUBLISHABLE key, made to be public. Never the secret key.
+
+  // Set to true once ANTHROPIC_API_KEY is saved in Supabase. Until then the chat window says
+  // that the assistant isn't connected, and points to the form and the booking page.
+  assistant: false,
 
   // Naira per dollar and per pound, for the currency switch. Prices themselves are in
   // tools/pricing.json. Don't type rates by hand: run  node tools/update-rates.mjs

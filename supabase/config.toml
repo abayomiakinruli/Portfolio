@@ -1,10 +1,12 @@
 # Settings for the Supabase command-line tool. Replace the id with your project's
 # reference (the letters in https://<reference>.supabase.co).
-project_id = "your-project-ref"
+project_id = "parvparmnnzkmugrjswq"
 
 [auth]
 # Nobody can create an account from the outside. Administrators are invited by hand.
 enable_signup = false
+# Links for a new password open the dashboard
+site_url = "https://abayomiakinruli.github.io/Portfolio/admin/index.html"
 
 # These are called by visitors who are not signed in. Each one checks the
 # origin, the input and the request limits itself.

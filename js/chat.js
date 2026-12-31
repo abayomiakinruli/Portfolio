@@ -8,6 +8,7 @@
 "use strict";
 const LB = window.LAZYBOX;
 if (!LB?.feature) return;
+const ON = LB.online && LB.assistant === true; // "assistant" in config.js
 
 const WELCOME = "Hello! Welcome to LazyBox. Are you planning a new website, looking to improve an existing one, or exploring your options? I can help you figure out the best next step.";
 const FIRST_SUGGESTIONS = ["Plan a new website", "Improve my website", "What would it cost?"];
@@ -68,7 +69,7 @@ LB.feature("assistant", () => {
     el("a", { class: "btn btn--outline btn--sm", href: page("book.html") }, "Book a Meeting"));
 
   function drawChips() {
-    const show = LB.online && !busy && !state.sent ? state.suggestions : [];
+    const show = ON && !busy && !state.sent ? state.suggestions : [];
     chips.replaceChildren(...show.map((text) => {
       const chip = el("button", { type: "button", dir: "auto" }, text);
       chip.addEventListener("click", () => { input.focus(); ask(text); });
@@ -79,10 +80,10 @@ LB.feature("assistant", () => {
 
   function draw() {
     log.replaceChildren(bubble("bot", WELCOME), ...state.messages.flatMap((m) => (m.role === "bot" ? answerNodes(m.text, m.link) : [bubble(m.role, m.text)])));
-    if (!LB.online) log.append(el("p", { class: "chat__problem" }, "The assistant isn't connected yet, so it can't answer questions here."), visitButtons());
+    if (!ON) log.append(el("p", { class: "chat__problem" }, "The assistant isn't connected yet, so it can't answer questions here."), visitButtons());
     if (state.sent) log.append(sentCard());
     else if (state.ready) log.append(briefCard());
-    composer.hidden = !LB.online || Boolean(state.sent);
+    composer.hidden = !ON || Boolean(state.sent);
     restart.hidden = !state.messages.length;
     drawChips();
     scrollDown();
@@ -91,7 +92,7 @@ LB.feature("assistant", () => {
   // ---------- Asking ----------
   async function ask(text) {
     text = text.trim();
-    if (!text || busy || !LB.online || state.sent) return;
+    if (!text || busy || !ON || state.sent) return;
     busy = true;
     sendButton.disabled = true;
     input.value = "";
